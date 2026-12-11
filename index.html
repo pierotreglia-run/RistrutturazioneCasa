@@ -1799,7 +1799,7 @@
               <div class="form-group">
                 <label>RAL annua (€)</label>
                 <input type="text" id="int-a-ral" placeholder="es. 48.000" inputmode="numeric"
-                  onfocus="this.value=getInputNum('int-a-ral')||'';this.select()"
+                  onfocus="this.value=numPerInput(getInputNum('int-a-ral'));this.select()"
                   onblur="formatInputNum(this,0)">
               </div>
               <div class="form-group">
@@ -1826,7 +1826,7 @@
               <div class="form-group">
                 <label>RAL annua (€)</label>
                 <input type="text" id="int-b-ral" placeholder="es. 42.000" inputmode="numeric"
-                  onfocus="this.value=getInputNum('int-b-ral')||'';this.select()"
+                  onfocus="this.value=numPerInput(getInputNum('int-b-ral'));this.select()"
                   onblur="formatInputNum(this,0)">
               </div>
               <div class="form-group">
@@ -1908,13 +1908,13 @@
           <div class="form-group">
             <label>Prezzo rogito (€)</label>
             <input type="text" id="acq-prezzo" placeholder="es. 110.000" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-prezzo')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-prezzo'));this.select()"
               onblur="formatInputNum(this,0);aggiornaImposteRogito()">
           </div>
           <div class="form-group">
             <label>Rendita catastale (€) <span style="font-size:10px;color:var(--text-3)">da visura, non rivalutata</span></label>
             <input type="text" id="acq-1-rendita" placeholder="es. 690" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-1-rendita')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-1-rendita'));this.select()"
               onblur="formatInputNum(this,2);aggiornaValoreCatastale('1');aggiornaImposteRogito()">
           </div>
           <div class="form-group">
@@ -1949,13 +1949,13 @@
           <div class="form-group">
             <label>Prezzo rogito (€)</label>
             <input type="text" id="acq-2-prezzo" placeholder="es. 0" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-2-prezzo')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-2-prezzo'));this.select()"
               onblur="formatInputNum(this,0);aggiornaImposteRogito()">
           </div>
           <div class="form-group">
             <label>Rendita catastale (€) <span style="font-size:10px;color:var(--text-3)">da visura, non rivalutata</span></label>
             <input type="text" id="acq-2-rendita" placeholder="es. 0" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-2-rendita')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-2-rendita'));this.select()"
               onblur="formatInputNum(this,2);aggiornaValoreCatastale('2');aggiornaImposteRogito()">
           </div>
           <div class="form-group">
@@ -1988,19 +1988,19 @@
           <div class="form-group">
             <label>Agenzia immobiliare (€) <span style="font-size:10px;color:var(--text-3)">già saldata</span></label>
             <input type="text" id="acq-agenzia" placeholder="es. 5.000" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-agenzia')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-agenzia'));this.select()"
               onblur="formatInputNum(this,0);salvaAcquisto()">
           </div>
           <div class="form-group">
             <label>Intermediario finanziario (€) <span style="font-size:10px;color:var(--text-3)">mediazione mutuo</span></label>
             <input type="text" id="acq-intermediario" placeholder="es. 1.500" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-intermediario')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-intermediario'));this.select()"
               onblur="formatInputNum(this,0);salvaAcquisto()">
           </div>
           <div class="form-group">
             <label>Perizia bancaria (€)</label>
             <input type="text" id="acq-perizia" placeholder="es. 300" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-perizia')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-perizia'));this.select()"
               onblur="formatInputNum(this,0);salvaAcquisto()">
           </div>
         </div>
@@ -2026,7 +2026,7 @@
           <div class="form-group" style="margin:0">
             <label>Totale notaio + imposte da preventivo (€)</label>
             <input type="text" id="acq-notaio-tot-forfait" placeholder="es. 4.900" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-notaio-tot-forfait')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-notaio-tot-forfait'));this.select()"
               onblur="formatInputNum(this,0);aggiornaImposteRogito()">
             <div style="font-size:10px;color:var(--text-3);margin-top:4px">Sostituisce il calcolo automatico di onorario e imposte qui sotto — usa questo quando hai un preventivo/parcella definitiva dal notaio.</div>
           </div>
@@ -2037,13 +2037,13 @@
           <div class="form-group">
             <label>Onorario notaio (€) <span style="font-size:10px;color:var(--text-3)">modificabile</span></label>
             <input type="text" id="acq-notaio" value="2.500" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-notaio')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-notaio'));this.select()"
               onblur="formatInputNum(this,0);salvaAcquisto()">
           </div>
           <div class="form-group">
             <label>Polizza incendio/scoppio (€/anno) <span style="font-size:10px;color:var(--text-3)">obbligatoria mutuo</span></label>
             <input type="text" id="acq-polizza" placeholder="es. 200" inputmode="numeric"
-              onfocus="this.value=getInputNum('acq-polizza')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('acq-polizza'));this.select()"
               onblur="formatInputNum(this,0);salvaAcquisto()">
           </div>
         </div>
@@ -2269,7 +2269,7 @@
           <span style="color:var(--success)">−</span>
           <input type="text" id="t-sconto" value="" placeholder="0" inputmode="numeric"
             style="width:100px;text-align:right;font-size:13px;padding:3px 6px;color:var(--success)"
-            onfocus="this.value=getInputNum('t-sconto')||'';this.select()"
+            onfocus="this.value=numPerInput(getInputNum('t-sconto'));this.select()"
             onblur="formatInputNum(this,0);salvaScontoComputo()">
         </span>
       </div>
@@ -2623,7 +2623,7 @@
       <div id="agev-pregresse-body">
         <div style="padding:12px 18px;border-bottom:0.5px solid var(--border);display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <label for="agev-int-extra" style="font-size:12px;color:var(--text-2)">Interessi vecchio mutuo + intermediazione — detrazione 19% sui redditi 2026 (€)</label>
-          <input type="number" id="agev-int-extra" step="0.01" min="0" placeholder="760" style="width:110px" onchange="salvaInteressiExtra()">
+          <input type="text" inputmode="decimal" id="agev-int-extra" step="0.01" min="0" placeholder="760" style="width:110px" onchange="salvaInteressiExtra()">
           <span style="font-size:11px;color:var(--text-3)">Importo già al 19% (es. 760 = 19% × 4.000). Sostituisce nel piano gli interessi del nuovo mutuo per il 2026, cioè per la dichiarazione presentata nel 2027. Vuoto = usa il piano del mutuo.</span>
         </div>
         <div id="agev-pregresse-lista">
@@ -2880,7 +2880,7 @@
               <label>Spesa mobili/elettrodomestici (€)</label>
               <div style="position:relative">
                 <input type="text" id="mobili-spesa-display" placeholder="es. € 3.500"
-                  onfocus="this.value=getInputNumInline(this)||''"
+                  onfocus="this.value=numPerInput(getInputNumInline(this))"
                   onblur="salvaSpesaMobili();formatInputNum(this,0)">
               </div>
               <div style="font-size:10px;color:var(--text-3);margin-top:4px">Massimale €5.000 per unità immobiliare di partenza (verifica l'importo in vigore per l'anno di spesa) — detrazione 50% in 10 anni, indipendente dal massimale Bonus Ristrutturazione. Nel vostro caso, con due unità catastali accorpate, il massimale si moltiplica per il numero di unità impostato in Agevolazioni fiscali → Configurazione fiscale → "Unità immobiliari a inizio lavori" (stesso campo usato per il Bonus Ristrutturazione).</div>
@@ -2922,7 +2922,7 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Capitale richiesto (€)</label>
-            <input type="text" id="mut-capitale" value="180.000" min="1000" step="1000" inputmode="numeric" onfocus="this.value=getInputNum('mut-capitale')||180000;this.select()" onblur="formatInputNum(this,0)" oninput="this.dataset.rawValue=''">
+            <input type="text" id="mut-capitale" value="180.000" min="1000" step="1000" inputmode="numeric" onfocus="this.value=numPerInput(getInputNum('mut-capitale')||180000);this.select()" onblur="formatInputNum(this,0)" oninput="this.dataset.rawValue=''">
           </div>
           <div class="form-group">
             <label>Durata (anni)</label>
@@ -2930,7 +2930,7 @@
           </div>
           <div class="form-group">
             <label>Tasso fisso annuo (%)</label>
-            <input type="number" id="mut-tasso" value="3.20" min="0.1" max="15" step="0.05">
+            <input type="text" inputmode="decimal" id="mut-tasso" value="3,20" min="0.1" max="15" step="0.05">
           </div>
           <div class="form-group">
             <label>Imposta sostitutiva</label>
@@ -2942,7 +2942,7 @@
           <div class="form-group">
             <label>Costo istruttoria (€)</label>
             <input type="text" id="mut-istruttoria" value="1.500" inputmode="numeric"
-              onfocus="this.value=getInputNum('mut-istruttoria')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('mut-istruttoria'));this.select()"
               onblur="formatInputNum(this,0)">
           </div>
           <div class="form-group">
@@ -3142,17 +3142,17 @@
           <div class="form-group">
             <label>Capitale (€)</label>
             <input type="text" id="sim-capitale" value="150.000" inputmode="numeric"
-              onfocus="this.value=getInputNum('sim-capitale')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('sim-capitale'));this.select()"
               onblur="formatInputNum(this,0)">
           </div>
           <div class="form-group">
             <label>Tasso fisso annuo (%)</label>
-            <input type="number" id="sim-tasso" value="3.20" min="0.1" max="15" step="0.05">
+            <input type="text" inputmode="decimal" id="sim-tasso" value="3,20" min="0.1" max="15" step="0.05">
           </div>
           <div class="form-group">
             <label>Estinzione anticipata annua (€)</label>
             <input type="text" id="sim-estinzione" value="9.000" inputmode="numeric"
-              onfocus="this.value=getInputNum('sim-estinzione')||'';this.select()"
+              onfocus="this.value=numPerInput(getInputNum('sim-estinzione'));this.select()"
               onblur="formatInputNum(this,0)">
           </div>
           <div class="form-group">
@@ -3218,7 +3218,7 @@
           </div>
           <div class="form-group">
             <label>Nuovo tasso (%)</label>
-            <input type="number" id="sur-tasso" value="2.80" min="0.1" max="15" step="0.05" oninput="calcolaSurroga()">
+            <input type="text" inputmode="decimal" id="sur-tasso" value="2,80" min="0.1" max="15" step="0.05" oninput="calcolaSurroga()">
           </div>
           <div class="form-group">
             <label>Nuova durata residua (anni)</label>
@@ -3249,7 +3249,7 @@
         </div>
         <div class="form-group">
           <label>Importo (€)</label>
-          <input type="number" id="est-importo" placeholder="es. 9700" min="100" step="100">
+          <input type="text" inputmode="decimal" id="est-importo" placeholder="es. 9700" min="100" step="100">
         </div>
         <div class="form-group" style="grid-column:1/-1">
           <label>Descrizione</label>
@@ -3382,11 +3382,11 @@
           </div>
           <div class="form-group">
             <label>Importo (€)</label>
-            <input type="number" id="cv-importo" min="0" step="0.01" oninput="aggiornaPercentualeCollegamento()">
+            <input type="text" inputmode="decimal" id="cv-importo" min="0" step="0.01" oninput="aggiornaPercentualeCollegamento()">
           </div>
           <div class="form-group">
             <label>% della riga</label>
-            <input type="number" id="cv-percentuale" min="0" max="100" step="0.1" oninput="aggiornaImportoCollegamento()">
+            <input type="text" inputmode="decimal" id="cv-percentuale" min="0" max="100" step="0.1" oninput="aggiornaImportoCollegamento()">
           </div>
           <div class="form-group" style="grid-column:span 2">
             <label>Nota (opzionale)</label>
@@ -3415,7 +3415,7 @@
         </div>
         <div class="form-group">
           <label>Detrazione totale (€)</label>
-          <input type="number" id="dp-totale" placeholder="es. 10400" min="0" step="100" oninput="aggiornaPreviewDetrazionePregr()">
+          <input type="text" inputmode="decimal" id="dp-totale" placeholder="es. 10400" min="0" step="100" oninput="aggiornaPreviewDetrazionePregr()">
         </div>
         <div class="form-group">
           <label>Rate totali</label>
@@ -3469,7 +3469,7 @@
         </div>
         <div class="form-group">
           <label>Importo (€)</label>
-          <input type="number" id="cap-importo" placeholder="0,00" min="0" step="100">
+          <input type="text" inputmode="decimal" id="cap-importo" placeholder="0,00" min="0" step="100">
         </div>
         <div class="form-group" style="grid-column:1/-1">
           <label>Modalità</label>
@@ -3540,15 +3540,15 @@
         </div>
         <div class="form-group">
           <label>Quantità</label>
-          <input type="number" id="f-quantita" placeholder="0" min="0" step="any" oninput="aggiornaPreviewModal()">
+          <input type="text" inputmode="decimal" id="f-quantita" placeholder="0" min="0" step="any" oninput="aggiornaPreviewModal()">
         </div>
         <div class="form-group">
           <label>Prezzo unitario (€)</label>
-          <input type="number" id="f-prezzo-unit" placeholder="0,00" min="0" step="0.01" oninput="aggiornaPreviewModal()">
+          <input type="text" inputmode="decimal" id="f-prezzo-unit" placeholder="0,00" min="0" step="0.01" oninput="aggiornaPreviewModal()">
         </div>
         <div class="form-group">
           <label>Importo imponibile (€) *</label>
-          <input type="number" id="f-imponibile" placeholder="0,00" min="0" step="0.01" oninput="aggiornaPreviewModal()" style="background:var(--surface-2)">
+          <input type="text" inputmode="decimal" id="f-imponibile" placeholder="0,00" min="0" step="0.01" oninput="aggiornaPreviewModal()" style="background:var(--surface-2)">
         </div>
         <div class="form-group">
           <label>Categoria</label>
@@ -4216,9 +4216,36 @@ function formatEurK(n) {
   return formatEur(n);
 }
 
+// Legge un numero scritto all'italiana ("1.234,56") ma accetta anche "1234.56", "1234,5",
+// "€ 1.234", "-3,2". Regola per il solo punto: "12.500" o "1.234.567" = migliaia,
+// "1234.56", "3.2", "0.250" = decimali. Se il campo è vuoto/illeggibile restituisce `vuoto`.
+function parseNumIt(s, vuoto = 0) {
+  if (typeof s === 'number') return isFinite(s) ? s : vuoto;
+  let t = String(s == null ? '' : s).replace(/[€\s\u00a0']/g, '');
+  if (!t) return vuoto;
+  const iv = t.lastIndexOf(','), ip = t.lastIndexOf('.');
+  if (iv >= 0 && ip >= 0) {
+    t = iv > ip ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+  } else if (iv >= 0) {
+    t = (t.match(/,/g).length > 1) ? t.replace(/,/g, '') : t.replace(',', '.');
+  } else if (ip >= 0) {
+    if (t.match(/\./g).length > 1 || /^-?[1-9]\d{0,2}\.\d{3}$/.test(t)) t = t.replace(/\./g, '');
+  }
+  const v = parseFloat(t);
+  return isFinite(v) ? v : vuoto;
+}
+
+// Numero → testo da mostrare in un campo mentre lo si modifica: "1234,56" (virgola, senza punti
+// delle migliaia). 0 o vuoto → ''. `decimali` opzionale per arrotondare.
+function numPerInput(n, decimali) {
+  const v = Number(n);
+  if (n === '' || n == null || !isFinite(v) || v === 0) return '';
+  return (decimali != null ? v.toFixed(decimali) : String(Math.round(v * 1e6) / 1e6)).replace('.', ',');
+}
+
 function formatInputNum(input, decimali) {
   // Formatta un input numerico con separatori italiani quando perde il focus
-  const v = parseFloat(input.value.replace(/\./g, '').replace(',', '.')) || 0;
+  const v = parseNumIt(input.value);
   if (v === 0) { input.value = ''; return; }
   const parts = v.toFixed(decimali || 0).split('.');
   parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -4229,8 +4256,7 @@ function formatInputNum(input, decimali) {
 function getInputNum(id) {
   const el = document.getElementById(id);
   if (!el) return 0;
-  // Rimuove punti migliaia e converte virgola decimale
-  return parseFloat((el.value || '0').replace(/\./g, '').replace(',', '.')) || 0;
+  return parseNumIt(el.value);
 }
 
 function uid() {
@@ -4777,7 +4803,7 @@ function salvaScontoComputo() {
 }
 
 function salvaCassaComputo() {
-  const pct = parseFloat(document.getElementById('t-cassa-pct').value.replace(',','.')) || 0;
+  const pct = parseNumIt(document.getElementById('t-cassa-pct').value);
   state.cassaPrevidenzialePct = pct / 100;
   salvaStato();
   aggiornaMetricheComputo();
@@ -5002,11 +5028,11 @@ function apriModalVoce(id) {
     document.getElementById('f-tariffa').value = v.tariffa || '';
     document.getElementById('f-descrizione').value = v.descrizione;
     document.getElementById('f-um').value = v.um || '';
-    document.getElementById('f-quantita').value = v.quantita || '';
-    document.getElementById('f-prezzo-unit').value = v.prezzoUnit || '';
+    document.getElementById('f-quantita').value = numPerInput(v.quantita || '');
+    document.getElementById('f-prezzo-unit').value = numPerInput(v.prezzoUnit || '');
     document.getElementById('f-categoria').value = v.categoria;
     document.getElementById('f-agevolazione').value = v.agevolazione;
-    document.getElementById('f-imponibile').value = v.imponibile;
+    document.getElementById('f-imponibile').value = numPerInput(v.imponibile);
     document.getElementById('f-stato').value = v.stato;
     document.getElementById('f-data-inizio').value = v.dataInizio || '';
     document.getElementById('f-data-fine').value = v.dataFine || '';
@@ -5039,14 +5065,14 @@ function chiudiModal() {
 }
 
 function aggiornaPreviewModal() {
-  const qta = parseFloat(document.getElementById('f-quantita').value) || 0;
-  const pu = parseFloat(document.getElementById('f-prezzo-unit').value) || 0;
+  const qta = parseNumIt(document.getElementById('f-quantita').value, NaN) || 0;
+  const pu = parseNumIt(document.getElementById('f-prezzo-unit').value, NaN) || 0;
   // Se qtà e prezzo unitario sono entrambi valorizzati, calcola automaticamente l'imponibile
   if (qta > 0 && pu > 0) {
     const calcolato = Math.round(qta * pu * 100) / 100;
-    document.getElementById('f-imponibile').value = calcolato.toFixed(2);
+    document.getElementById('f-imponibile').value = numPerInput(calcolato, 2);
   }
-  const imp = parseFloat(document.getElementById('f-imponibile').value) || 0;
+  const imp = parseNumIt(document.getElementById('f-imponibile').value, NaN) || 0;
   const iva = imp * 0.10;
   document.getElementById('prev-imponibile').textContent = formatEur(imp);
   document.getElementById('prev-iva').textContent = formatEur(iva);
@@ -5055,7 +5081,7 @@ function aggiornaPreviewModal() {
 
 function salvaVoce() {
   const desc = document.getElementById('f-descrizione').value.trim();
-  const imp = parseFloat(document.getElementById('f-imponibile').value);
+  const imp = parseNumIt(document.getElementById('f-imponibile').value, NaN);
 
   if (!desc) { alert('Inserisci una descrizione.'); return; }
   if (!imp || imp <= 0) { alert('Inserisci un importo valido.'); return; }
@@ -5066,8 +5092,8 @@ function salvaVoce() {
     tariffa: document.getElementById('f-tariffa').value.trim(),
     descrizione: desc,
     um: document.getElementById('f-um').value.trim(),
-    quantita: parseFloat(document.getElementById('f-quantita').value) || null,
-    prezzoUnit: parseFloat(document.getElementById('f-prezzo-unit').value) || null,
+    quantita: parseNumIt(document.getElementById('f-quantita').value, NaN) || null,
+    prezzoUnit: parseNumIt(document.getElementById('f-prezzo-unit').value, NaN) || null,
     categoria: document.getElementById('f-categoria').value,
     agevolazione: document.getElementById('f-agevolazione').value,
     imponibile: imp,
@@ -5211,8 +5237,8 @@ function aggiornaImportoSuggeritoCollegamento() {
   const r = f && (f.righe||[]).find(x => x.id === rigaId);
   if (!r) return;
   const residuo = residuoRigaDaCollegare(fatturaId, rigaId, r.imponibile);
-  document.getElementById('cv-importo').value = residuo.toFixed(2);
-  document.getElementById('cv-percentuale').value = r.imponibile > 0 ? ((residuo / r.imponibile) * 100).toFixed(1) : '';
+  document.getElementById('cv-importo').value = numPerInput(residuo, 2);
+  document.getElementById('cv-percentuale').value = numPerInput(r.imponibile > 0 ? ((residuo / r.imponibile) * 100).toFixed(1) : '');
   document.getElementById('cv-info-riga').textContent = `Riga: ${formatEur(r.imponibile)} totale · ${formatEur(residuo)} ancora da collegare a qualche voce`;
 }
 
@@ -5223,8 +5249,8 @@ function aggiornaPercentualeCollegamento() {
   const f = state.fatture.find(x => x.id === fatturaId);
   const r = f && (f.righe||[]).find(x => x.id === rigaId);
   if (!r || !r.imponibile) return;
-  const importo = parseFloat(document.getElementById('cv-importo').value) || 0;
-  document.getElementById('cv-percentuale').value = ((importo / r.imponibile) * 100).toFixed(1);
+  const importo = parseNumIt(document.getElementById('cv-importo').value, NaN) || 0;
+  document.getElementById('cv-percentuale').value = numPerInput(((importo / r.imponibile) * 100), 1);
 }
 
 function aggiornaImportoCollegamento() {
@@ -5234,15 +5260,15 @@ function aggiornaImportoCollegamento() {
   const f = state.fatture.find(x => x.id === fatturaId);
   const r = f && (f.righe||[]).find(x => x.id === rigaId);
   if (!r) return;
-  const perc = parseFloat(document.getElementById('cv-percentuale').value) || 0;
-  document.getElementById('cv-importo').value = (r.imponibile * perc / 100).toFixed(2);
+  const perc = parseNumIt(document.getElementById('cv-percentuale').value, NaN) || 0;
+  document.getElementById('cv-importo').value = numPerInput((r.imponibile * perc / 100), 2);
 }
 
 function salvaCollegamento() {
   const fatturaId = document.getElementById('cv-fattura').value;
   const rigaId = document.getElementById('cv-riga').value;
-  const importo = parseFloat(document.getElementById('cv-importo').value) || 0;
-  const percentuale = parseFloat(document.getElementById('cv-percentuale').value) || 0;
+  const importo = parseNumIt(document.getElementById('cv-importo').value, NaN) || 0;
+  const percentuale = parseNumIt(document.getElementById('cv-percentuale').value, NaN) || 0;
   const nota = document.getElementById('cv-nota').value.trim();
   if (!fatturaId || !rigaId) { alert('Seleziona fattura e riga.'); return; }
   if (importo <= 0) { alert('Inserisci un importo valido.'); return; }
@@ -6014,7 +6040,7 @@ function rimuoviBudgetExtra(id) {
 function aggiornaBudgetExtraCampo(id, campo, valore) {
   const b = (state.budgetExtra||[]).find(x => x.id === id);
   if (!b) return;
-  if (campo === 'preventivo') b[campo] = parseFloat(valore) || 0;
+  if (campo === 'preventivo') b[campo] = parseNumIt(valore);
   else b[campo] = valore;
 }
 
@@ -6036,7 +6062,7 @@ function renderBudgetExtra() {
       </div>
       <div class="form-group" style="margin:0">
         <label style="font-size:10px">Preventivo (€)</label>
-        <input type="number" value="${b.preventivo||''}" placeholder="0,00" min="0" step="0.01" style="font-size:13px;padding:6px 8px"
+        <input type="text" inputmode="decimal" value="${numPerInput(b.preventivo)}" placeholder="0,00" min="0" step="0.01" style="font-size:13px;padding:6px 8px"
           onchange="aggiornaBudgetExtraCampo('${b.id}','preventivo',this.value);salvaStato();renderBudgetExtra()">
       </div>
       <button type="button" class="btn btn-sm btn-danger" onclick="rimuoviBudgetExtra('${b.id}')" style="padding:6px 9px">✕</button>
@@ -6094,8 +6120,8 @@ function rigaHTML(r, idx) {
       </div>
       <div class="form-group" style="margin:0">
         <label style="font-size:10px">Imponibile (€) *</label>
-        <input type="number" value="${r.imponibile||''}" placeholder="0,00" min="0" step="0.01"
-          oninput="righeCorrente[${idx}].imponibile=parseFloat(this.value)||0;ricalcolaTotaliFattura()"
+        <input type="text" inputmode="decimal" value="${numPerInput(r.imponibile)}" placeholder="0,00" min="0" step="0.01"
+          oninput="righeCorrente[${idx}].imponibile=parseNumIt(this.value);ricalcolaTotaliFattura()"
           style="font-size:12px;padding:6px 8px">
       </div>
       <div class="form-group" style="margin:0">
@@ -6263,8 +6289,8 @@ function pagamentoRigaHTML(p, idx) {
       </div>
       <div class="form-group" style="margin:0">
         <label style="font-size:10px">Importo (€)</label>
-        <input type="number" value="${p.importo||''}" placeholder="0,00" min="0" step="0.01" style="font-size:12px;padding:6px 8px"
-          oninput="pagamentiCorrente[${idx}].importo=parseFloat(this.value)||0;renderPagamentiRiepilogo()">
+        <input type="text" inputmode="decimal" value="${numPerInput(p.importo)}" placeholder="0,00" min="0" step="0.01" style="font-size:12px;padding:6px 8px"
+          oninput="pagamentiCorrente[${idx}].importo=parseNumIt(this.value);renderPagamentiRiepilogo()">
       </div>
       <div class="form-group" style="margin:0">
         <label style="font-size:10px">Modalità</label>
@@ -7790,13 +7816,13 @@ function renderSimulatoreFiscale() {
       ${simFiscaleState.map((r, i) => `<tr style="border-bottom:0.5px solid var(--border)">
         <td style="padding:8px 6px;font-weight:500;white-space:nowrap">${r.label}</td>
         <td style="padding:4px 6px"><input type="text" inputmode="numeric" value="${r.spesaAllocata.toLocaleString('it-IT', {maximumFractionDigits:0})}"
-          onfocus="this.value=getInputNumInline(this)||''" onblur="aggiornaCampoSimFiscale(${i},'spesaAllocata',getInputNumInline(this));formatInputNum(this,0)"
+          onfocus="this.value=numPerInput(getInputNumInline(this))" onblur="aggiornaCampoSimFiscale(${i},'spesaAllocata',getInputNumInline(this));formatInputNum(this,0)"
           style="width:100%;min-width:90px;text-align:right;font-size:12px;padding:5px 6px;font-variant-numeric:tabular-nums"></td>
         <td style="padding:4px 6px"><input type="text" inputmode="numeric" value="${r.massimale2026.toLocaleString('it-IT', {maximumFractionDigits:0})}"
-          onfocus="this.value=getInputNumInline(this)||''" onblur="aggiornaCampoSimFiscale(${i},'massimale2026',getInputNumInline(this));formatInputNum(this,0)"
+          onfocus="this.value=numPerInput(getInputNumInline(this))" onblur="aggiornaCampoSimFiscale(${i},'massimale2026',getInputNumInline(this));formatInputNum(this,0)"
           style="width:100%;min-width:90px;text-align:right;font-size:12px;padding:5px 6px;font-variant-numeric:tabular-nums"></td>
         <td style="padding:4px 6px"><input type="text" inputmode="numeric" value="${r.fatturatoEntro2026.toLocaleString('it-IT', {maximumFractionDigits:0})}"
-          onfocus="this.value=getInputNumInline(this)||''" onblur="aggiornaCampoSimFiscale(${i},'fatturatoEntro2026',getInputNumInline(this));formatInputNum(this,0)"
+          onfocus="this.value=numPerInput(getInputNumInline(this))" onblur="aggiornaCampoSimFiscale(${i},'fatturatoEntro2026',getInputNumInline(this));formatInputNum(this,0)"
           style="width:100%;min-width:90px;text-align:right;font-size:12px;padding:5px 6px;font-variant-numeric:tabular-nums"></td>
         <td style="padding:4px 6px"><input type="number" value="${r.aliquota2026}" oninput="aggiornaCampoSimFiscale(${i},'aliquota2026',this.value)" style="width:70px;text-align:right;font-size:12px;padding:5px 6px;font-variant-numeric:tabular-nums"></td>
         <td style="padding:4px 6px"><input type="number" value="${r.aliquota2027}" oninput="aggiornaCampoSimFiscale(${i},'aliquota2027',this.value)" style="width:70px;text-align:right;font-size:12px;padding:5px 6px;font-variant-numeric:tabular-nums"></td>
@@ -8327,7 +8353,7 @@ function detInteressiPerAnno(anno, interessi) {
   return (ie && Number(anno) === ie.anno) ? ie.importo : Math.min(interessi || 0, 4000) * 0.19;
 }
 function salvaInteressiExtra() {
-  const v = parseFloat(String(document.getElementById('agev-int-extra').value).replace(',', '.'));
+  const v = parseNumIt(document.getElementById('agev-int-extra').value, NaN);
   state.detrInteressiExtra = v > 0 ? { anno: 2026, importo: v } : null;
   salvaStato();
   ricalcolaAgevolazioni();
@@ -9089,7 +9115,7 @@ function calcolaAmmortamento(capitale, tassoAnnuo, nRate, dataInizioStr, estinzi
 function calcolaMutuo() {
   const capitale = getInputNum('mut-capitale') || 0;
   const durata = parseInt(document.getElementById('mut-durata').value) || 0;
-  const tasso = parseFloat(document.getElementById('mut-tasso').value) || 0;
+  const tasso = parseNumIt(document.getElementById('mut-tasso').value, NaN) || 0;
   const aliqImposta = parseFloat(document.getElementById('mut-imposta').value) || 0.0025;
   const istruttoria = getInputNum('mut-istruttoria') || 0;
   const dataInizio = document.getElementById('mut-data-inizio').value || '2026-01';
@@ -9270,13 +9296,13 @@ function apriModalEstinzione(id) {
     const e = mutState.estinzioni.find(x => x.id === id);
     if (!e) return;
     document.getElementById('est-data').value = e.data;
-    document.getElementById('est-importo').value = e.importo;
+    document.getElementById('est-importo').value = numPerInput(e.importo);
     document.getElementById('est-nota').value = e.nota || '';
   } else {
     const p = mutState.params;
     const annoBase = p ? p.dataInizio.split('-')[0] : new Date().getFullYear();
     document.getElementById('est-data').value = `${parseInt(annoBase)+1}-12`;
-    document.getElementById('est-importo').value = p?.rimborso730 || '';
+    document.getElementById('est-importo').value = numPerInput(p?.rimborso730 || '');
     document.getElementById('est-nota').value = '';
   }
   document.getElementById('modal-estinzione').classList.add('open');
@@ -9289,7 +9315,7 @@ function chiudiModalEstinzione() {
 
 function salvaEstinzione() {
   const data = document.getElementById('est-data').value;
-  const importo = parseFloat(document.getElementById('est-importo').value) || 0;
+  const importo = parseNumIt(document.getElementById('est-importo').value, NaN) || 0;
   const nota = document.getElementById('est-nota').value.trim();
   if (!data || importo <= 0) { alert('Inserisci data e importo validi.'); return; }
 
@@ -9767,7 +9793,7 @@ function caricaMutuo() {
   capEl.value = m.capitale || 180000;
   formatInputNum(capEl, 0);
   document.getElementById('mut-durata').value = m.durata || 30;
-  document.getElementById('mut-tasso').value = m.tasso || 3.20;
+  document.getElementById('mut-tasso').value = numPerInput(m.tasso || 3.20);
   document.getElementById('mut-imposta').value = m.aliqImposta || 0.0025;
   const istrEl = document.getElementById('mut-istruttoria');
   istrEl.value = (m.istruttoria !== undefined ? m.istruttoria : 1500);
@@ -11083,7 +11109,7 @@ function apriModalCaparra(id) {
     document.getElementById('cap-tipo').value = c.tipo || 'acconto';
     document.getElementById('cap-descrizione').value = c.descrizione || '';
     document.getElementById('cap-data').value = c.data || '';
-    document.getElementById('cap-importo').value = c.importo || '';
+    document.getElementById('cap-importo').value = numPerInput(c.importo || '');
     document.getElementById('cap-modalita').value = c.modalita || 'bonifico';
     document.getElementById('cap-sospesa').checked = !!c.sospesa;
     aggiornaAvvisoSospesa('cap');
@@ -11165,7 +11191,7 @@ async function salvaCaparra() {
   const tipo = document.getElementById('cap-tipo').value;
   const desc = document.getElementById('cap-descrizione').value.trim();
   const data = document.getElementById('cap-data').value;
-  const importo = parseFloat(document.getElementById('cap-importo').value) || 0;
+  const importo = parseNumIt(document.getElementById('cap-importo').value, NaN) || 0;
   const modalita = document.getElementById('cap-modalita').value;
   const sospesa = document.getElementById('cap-sospesa').checked;
   if (importo <= 0) { alert('Inserisci un importo valido.'); return; }
@@ -11276,7 +11302,7 @@ function renderLiquiditaVoci() {
       <input type="text" value="${escHtml(v.nome||'')}" placeholder="es. Disponibilità c/c"
         oninput="aggiornaVoceLiquidita('${v.id}','nome',this.value)" onblur="salvaCfConfig()" style="font-size:13px">
       <input type="text" value="${v.importo ? v.importo.toLocaleString('it-IT') : ''}" placeholder="0" inputmode="numeric"
-        onfocus="this.value=getInputNumInline(this)||'';this.select()"
+        onfocus="this.value=numPerInput(getInputNumInline(this));this.select()"
         onblur="aggiornaVoceLiquidita('${v.id}','importo',getInputNumInline(this));formatInputNum(this,0);salvaCfConfig();aggiornaCifreLiquidita()"
         style="font-size:13px;text-align:right">
       <button type="button" class="btn btn-sm btn-danger" onclick="rimuoviVoceLiquidita('${v.id}')">✕</button>
@@ -11296,7 +11322,7 @@ function aggiornaTotaleLiquidita() {
 // Come getInputNum, ma legge il valore direttamente dall'elemento invece che per id
 // (qui gli input sono generati dinamicamente e non hanno un id fisso da referenziare).
 function getInputNumInline(input) {
-  return parseFloat((input.value || '0').replace(/\./g, '').replace(',', '.')) || 0;
+  return parseNumIt(input.value);
 }
 
 // Ricalcola solo i NUMERI di Fattibilità finanziaria e Riepilogo (Totale risorse,
@@ -11530,7 +11556,7 @@ function apriModalDetrazionePregr(id) {
     const d = (state.detrPregresse || []).find(x => x.id === id);
     if (!d) return;
     document.getElementById('dp-descrizione').value = d.descrizione || '';
-    document.getElementById('dp-totale').value = d.totale || '';
+    document.getElementById('dp-totale').value = numPerInput(d.totale || '');
     document.getElementById('dp-rate-tot').value = d.rateTot || 10;
     document.getElementById('dp-rate-usate').value = d.rateUsate || 0;
     document.getElementById('dp-anno-inizio').value = d.annoInizio || 2027;
@@ -11551,7 +11577,7 @@ function chiudiModalDetrazionePregr() {
 }
 
 function aggiornaPreviewDetrazionePregr() {
-  const tot = parseFloat(document.getElementById('dp-totale').value) || 0;
+  const tot = parseNumIt(document.getElementById('dp-totale').value, NaN) || 0;
   const rateTot = parseInt(document.getElementById('dp-rate-tot').value) || 10;
   const rateUsate = parseInt(document.getElementById('dp-rate-usate').value) || 0;
   const rateResidueN = Math.max(0, rateTot - rateUsate);
@@ -11564,7 +11590,7 @@ function aggiornaPreviewDetrazionePregr() {
 
 function salvaDetrazionePregr() {
   const desc = document.getElementById('dp-descrizione').value.trim();
-  const totale = parseFloat(document.getElementById('dp-totale').value) || 0;
+  const totale = parseNumIt(document.getElementById('dp-totale').value, NaN) || 0;
   if (!desc || totale <= 0) { alert('Inserisci descrizione e importo.'); return; }
   const rateTot = parseInt(document.getElementById('dp-rate-tot').value) || 10;
   const rateUsate = parseInt(document.getElementById('dp-rate-usate').value) || 0;
@@ -11596,7 +11622,7 @@ function eliminaDetrPregr(id) {
 
 function renderDetrPregresse() {
   const _ie = document.getElementById('agev-int-extra');
-  if (_ie && document.activeElement !== _ie) { const x = interessiExtraAttivi(); _ie.value = x ? x.importo : ''; }
+  if (_ie && document.activeElement !== _ie) { const x = interessiExtraAttivi(); _ie.value = x ? numPerInput(x.importo) : ''; }
   const lista = document.getElementById('agev-pregresse-lista');
   const detr = state.detrPregresse || [];
   if (!detr.length) {
@@ -11803,7 +11829,7 @@ let simState = {
 // ══════════════════════════════════════════
 function calcolaSimulatore() {
   const capitale = getInputNum('sim-capitale') || 150000;
-  const tasso = parseFloat(document.getElementById('sim-tasso').value) || 3.20;
+  const tasso = parseNumIt(document.getElementById('sim-tasso').value, NaN) || 3.20;
   const estinzione = getInputNum('sim-estinzione') || 0;
   const anniEstinzione = parseInt(document.getElementById('sim-anni-estinzione').value) || 0;
   const mesePrimaEst = parseInt(document.getElementById('sim-mese-prima-est').value) || 12;
@@ -11950,7 +11976,7 @@ async function _buildExcelSimulatore() {
   if (!simState.piani || !simState.piani[30]) { alert('Calcola prima gli scenari.'); return; }
 
   const capitale = getInputNum('sim-capitale');
-  const tasso = parseFloat(document.getElementById('sim-tasso').value);
+  const tasso = parseNumIt(document.getElementById('sim-tasso').value, NaN);
   const estinzione = getInputNum('sim-estinzione');
   const anniEst = parseInt(document.getElementById('sim-anni-estinzione').value) || 0;
   const meseEst = parseInt(document.getElementById('sim-mese-prima-est').value) || 12;
@@ -12182,7 +12208,7 @@ async function _buildExcelSimulatore() {
 
   // ═══ FOGLIO "SURROGA" (solo se configurata nell'app) ═══
   const annoSurroga = parseInt(document.getElementById('sur-anno')?.value);
-  const tassoSurroga = parseFloat(document.getElementById('sur-tasso')?.value);
+  const tassoSurroga = parseNumIt(document.getElementById('sur-tasso')?.value, NaN);
   const p30 = simState.piani[30];
   const rigaSurroga = p30?.righeAnnuali.find(r => r.anno === annoSurroga);
   if (rigaSurroga && annoSurroga >= 0 && !isNaN(tassoSurroga)) {
@@ -12327,7 +12353,7 @@ function calcolaSurroga() {
   }
 
   const annoSurroga = parseInt(document.getElementById('sur-anno').value) || 8;
-  const nuovoTasso = parseFloat(document.getElementById('sur-tasso').value) || 2.80;
+  const nuovoTasso = parseNumIt(document.getElementById('sur-tasso').value, NaN) || 2.80;
   const nuovaDurataInput = parseInt(document.getElementById('sur-durata').value);
 
   // Trova il debito residuo all'anno della surroga dal piano a 30 anni
@@ -12395,7 +12421,7 @@ function caricaSimulatore() {
     const capEl = document.getElementById('sim-capitale');
     capEl.value = cfg.capitale || 150000;
     formatInputNum(capEl, 0);
-    document.getElementById('sim-tasso').value = cfg.tasso || 3.20;
+    document.getElementById('sim-tasso').value = numPerInput(cfg.tasso || 3.20);
     const estEl = document.getElementById('sim-estinzione');
     estEl.value = cfg.estinzione || 9000;
     formatInputNum(estEl, 0);
