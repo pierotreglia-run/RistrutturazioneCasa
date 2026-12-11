@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Casa">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" data-auto="#f7f6f3" data-media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1a18" media="(prefers-color-scheme: dark)" data-auto="#1a1a18" data-media="(prefers-color-scheme: dark)">
@@ -1460,6 +1461,56 @@
     #tabella-documenti { display: none !important; }
   }
 
+  /* ── Messaggi a comparsa ── */
+  #toast-box { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 10001; display: flex; flex-direction: column; gap: 8px; width: min(480px, calc(100vw - 24px)); pointer-events: none; }
+  @media (max-width: 768px) { #toast-box { bottom: calc(72px + env(safe-area-inset-bottom)); } }
+  .toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-radius: var(--radius-lg); background: var(--text); color: var(--bg); font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px var(--shadow-up); animation: toastIn .18s ease-out; }
+  .toast.ok { background: var(--success); color: #fff; }
+  .toast.avviso { background: var(--danger); color: #fff; }
+  .toast.via { opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+  .toast-msg { flex: 1; white-space: pre-line; }
+  .toast-azione { background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 6px 8px; cursor: pointer; text-decoration: underline; }
+  .toast-x { background: none; border: 0; color: inherit; opacity: .75; font-size: 14px; padding: 4px 6px; cursor: pointer; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ── Pulsante + (solo telefono) ── */
+  #fab { display: none; position: fixed; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 190; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 14px var(--shadow-up); cursor: pointer; align-items: center; justify-content: center; transition: transform .15s; }
+  #fab svg { width: 26px; height: 26px; transition: transform .15s; }
+  #fab.open svg { transform: rotate(45deg); }
+  #fab-menu { display: none; position: fixed; right: 16px; bottom: calc(142px + env(safe-area-inset-bottom)); z-index: 195; background: var(--surface); border: 0.5px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: 0 8px 28px var(--shadow-up); padding: 6px; min-width: 240px; }
+  #fab-menu.open { display: block; }
+  #fab-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; border-radius: var(--radius); cursor: pointer; }
+  #fab-menu button:active, #fab-menu button:hover { background: var(--surface-2); }
+  #fab-menu button span { font-size: 18px; width: 24px; text-align: center; }
+  @media (max-width: 768px) { #fab { display: flex; } }
+  body.modale-aperta #fab, body.modale-aperta #fab-menu { display: none; }
+
+  /* ── Ricerca ── */
+  #modal-ricerca { align-items: flex-start; padding-top: max(8vh, env(safe-area-inset-top)); }
+  .modal-ricerca { max-width: 560px; padding: 0; display: flex; flex-direction: column; max-height: 80vh; }
+  .ricerca-testa { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 0.5px solid var(--border); color: var(--text-3); }
+  .ricerca-testa input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: 16px; color: var(--text); padding: 4px 0; }
+  #ricerca-risultati { overflow-y: auto; padding: 6px 0 10px; }
+  .ricerca-vuoto { padding: 18px; font-size: 13px; color: var(--text-3); line-height: 1.5; }
+  .ricerca-gruppo { padding: 10px 16px 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); }
+  .ricerca-gruppo span { font-weight: 400; }
+  .ricerca-riga { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 9px 16px; border: 0; background: none; text-align: left; cursor: pointer; color: var(--text); font: inherit; }
+  .ricerca-riga:hover, .ricerca-riga:focus { background: var(--surface-2); outline: none; }
+  .ricerca-titolo { font-size: 14px; }
+  .ricerca-sotto { font-size: 12px; color: var(--text-3); }
+  .nav-kbd { margin-left: auto; font-size: 10px; color: var(--text-3); border: 0.5px solid var(--border-strong); border-radius: 4px; padding: 1px 5px; }
+
+  /* ── Sintesi dashboard (solo telefono) ── */
+  #dash-sintesi { display: none; margin-bottom: 16px; }
+  @media (max-width: 768px) { #dash-sintesi { display: block; } }
+  .sint-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sint-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 10px; min-width: 0; }
+  .sint-label { font-size: 11px; color: var(--text-3); }
+  .sint-val { font-size: 17px; font-weight: 600; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sint-sub { font-size: 10px; color: var(--text-3); margin-top: 1px; }
+  .sint-scadenza { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; text-align: left; font: inherit; font-size: 13px; color: var(--warning); background: var(--warning-light); border: 0; border-radius: var(--radius-lg); cursor: pointer; }
+  .sint-scadenza span { opacity: .8; }
+
   /* ── Login e stato di sincronizzazione ── */
   #login-overlay { position: fixed; inset: 0; z-index: 10000; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; }
   .login-box { width: 100%; max-width: 340px; background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
@@ -1498,6 +1549,10 @@
     <p>Gestione ristrutturazione</p>
   </div>
   <div class="nav-links">
+    <div class="nav-link nav-cerca" onclick="apriRicerca()" title="Ctrl+K">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Cerca <span class="nav-kbd">Ctrl K</span>
+    </div>
     <div class="nav-section-label">Panoramica</div>
     <div class="nav-link active" data-page="dashboard" onclick="goTo('dashboard')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -1565,9 +1620,9 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
     <span>Computo</span>
   </div>
-  <div class="bnav-item" data-page="mutuo" onclick="goTo('mutuo')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-    <span>Mutuo</span>
+  <div class="bnav-item" data-page="fatture" onclick="goTo('fatture')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>Fatture</span>
   </div>
   <div class="bnav-item" data-page="agevolazioni" onclick="goTo('agevolazioni')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -1581,9 +1636,13 @@
 
 <!-- More menu -->
 <div id="mobile-more-menu">
-  <div class="more-menu-item" onclick="goTo('fatture')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-    Fatture e pagamenti
+  <div class="more-menu-item" onclick="apriRicerca()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    Cerca
+  </div>
+  <div class="more-menu-item" onclick="goTo('mutuo')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+    Mutuo
   </div>
   <div class="more-menu-item" onclick="goTo('documenti')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
@@ -1606,6 +1665,35 @@
     Impostazioni
   </div>
 </div>
+
+<!-- ══ INSERIMENTO RAPIDO (+) ══ -->
+<button id="fab" type="button" aria-label="Inserimento rapido" aria-haspopup="true" aria-expanded="false" onclick="toggleMenuFab()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+<div id="fab-menu" role="menu">
+  <button role="menuitem" onclick="azioneFab('foto')"><span>📷</span>Foto di un documento</button>
+  <button role="menuitem" onclick="azioneFab('fattura')"><span>🧾</span>Nuova fattura / pagamento</button>
+  <button role="menuitem" onclick="azioneFab('documento')"><span>📄</span>Nuovo documento</button>
+  <button role="menuitem" onclick="azioneFab('caparra')"><span>💶</span>Caparra / acconto</button>
+  <button role="menuitem" onclick="azioneFab('voce')"><span>🔨</span>Voce del computo</button>
+  <button role="menuitem" onclick="azioneFab('cerca')"><span>🔍</span>Cerca</button>
+</div>
+<input type="file" id="fab-camera" accept="image/*" capture="environment" style="display:none" onchange="fotoPerDocumento(this)">
+
+<!-- ══ MESSAGGI A COMPARSA ══ -->
+<div id="toast-box" aria-live="polite"></div>
+
+<!-- ══ RICERCA ══ -->
+<div class="modal-overlay" id="modal-ricerca">
+  <div class="modal modal-ricerca">
+    <div class="ricerca-testa">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="ricerca-globale" placeholder="Cerca in voci, fatture, caparre, documenti…" autocomplete="off" oninput="eseguiRicerca()" onkeydown="if(event.key==='Enter'){const b=document.querySelector('#ricerca-risultati .ricerca-riga');if(b)b.click();}">
+      <button class="btn btn-sm" onclick="chiudiRicerca()" aria-label="Chiudi">✕</button>
+    </div>
+    <div id="ricerca-risultati"></div>
+  </div>
+</div>
 <main>
 
   <!-- ── DASHBOARD ── -->
@@ -1625,6 +1713,16 @@
           Aggiorna
         </button>
       </div>
+    </div>
+
+    <!-- SINTESI (soprattutto da telefono) -->
+    <div id="dash-sintesi">
+      <div class="sint-grid">
+        <div class="sint-card"><div class="sint-label">Pagato</div><div class="sint-val" id="sint-pagato">—</div><div class="sint-sub" id="sint-pagato-sub"></div></div>
+        <div class="sint-card"><div class="sint-label">Budget lavori</div><div class="sint-val" id="sint-budget">—</div><div class="sint-sub">computo + extra</div></div>
+        <div class="sint-card"><div class="sint-label">Da pagare</div><div class="sint-val" id="sint-dapagare">—</div><div class="sint-sub">fatture aperte</div></div>
+      </div>
+      <button type="button" class="sint-scadenza" id="sint-scadenza" style="display:none"></button>
     </div>
 
     <!-- FATTIBILITÀ -->
@@ -2418,6 +2516,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
           Esporta zip<span class="hide-mobile"> (per commercialista/tecnico)</span>
         </button>
+        <button class="btn" onclick="tutteLeScadenzeInCalendario()" title="Tutte le scadenze future in un file per il calendario">📅<span class="hide-mobile"> Scadenze nel calendario</span></button>
         <button class="btn btn-primary" onclick="apriModalDocumento()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Nuovo documento
@@ -3304,7 +3403,10 @@
         </div>
         <div class="form-group">
           <label>Scadenza (opzionale)</label>
-          <input type="date" id="doc-scadenza">
+          <div style="display:flex;gap:6px">
+            <input type="date" id="doc-scadenza" style="flex:1;min-width:0">
+            <button type="button" class="btn btn-sm" title="Aggiungi al calendario" aria-label="Aggiungi la scadenza al calendario" onclick="scadenzaModaleInCalendario()">📅</button>
+          </div>
         </div>
         <div class="form-group">
           <label>Stato verifica</label>
@@ -14909,7 +15011,7 @@ function renderDocumenti() {
         ${d.note ? `<div style="font-size:11px;color:var(--text-3);margin-top:2px">${escHtml(d.note)}</div>` : ''}
       </td>
       <td style="font-size:12px">${d.numero?escHtml(d.numero)+'<br>':''}<span style="color:var(--text-3)">${dataFmt}</span></td>
-      <td style="font-size:12px;color:${scaduta?'var(--danger)':'var(--text-2)'}">${scadenzaFmt||'—'}</td>
+      <td style="font-size:12px;color:${scaduta?'var(--danger)':'var(--text-2)'}">${scadenzaFmt||'—'}${scadenzaFmt && !scaduta ? ` <a href="#" onclick="scadenzaInCalendario('${d.id}');return false;" title="Aggiungi al calendario" style="text-decoration:none">📅</a>` : ''}</td>
       <td style="font-size:12px">${descrizioneCollegamentoDoc(d)}</td>
       <td><span class="badge ${sc}">${sl}</span></td>
       <td style="font-size:11px;color:var(--text-3)">${d.fileDocId ? 'File caricato' : escHtml(d.posizione||'—')}</td>
@@ -14947,6 +15049,7 @@ function renderDocumenti() {
         ${d.note ? `<div style="font-size:11px;color:var(--text-3);margin-top:4px">${escHtml(d.note)}</div>` : ''}
         <div class="entity-card-actions">
           <button class="btn btn-sm" onclick="apriModalDocumento('${d.id}')">✏️ Modifica</button>
+          ${scadenzaFmt && !scaduta ? `<button class="btn btn-sm" onclick="scadenzaInCalendario('${d.id}')">📅 Calendario</button>` : ''}
           <button class="btn btn-sm btn-danger" onclick="eliminaDocumento('${d.id}')">✕ Elimina</button>
         </div>
       </div>`;
@@ -14999,6 +15102,523 @@ document.addEventListener('DOMContentLoaded', async function() {
     });
   });
 });
+</script>
+<script>
+// ══════════════════════════════════════════════════════════════════
+//  ESPERIENZA D'USO — messaggi, annulla, tasto indietro, ricerca,
+//  pulsante "+", scadenze nel calendario, sintesi dashboard, PWA
+// ══════════════════════════════════════════════════════════════════
+
+// ── 1. MESSAGGI A COMPARSA (toast) ──────────────────────────────────
+// Sostituiscono gli alert() bloccanti. Spariscono da soli; i più lunghi restano di più.
+let _annullaPendente = null; // un solo "Annulla" alla volta
+
+function mostraToast(testo, opz) {
+  opz = opz || {};
+  const box = document.getElementById('toast-box');
+  if (!box) return null;
+  const t = document.createElement('div');
+  t.className = 'toast ' + (opz.tipo || 'info');
+  t.setAttribute('role', opz.tipo === 'avviso' ? 'alert' : 'status');
+  const msg = document.createElement('span');
+  msg.className = 'toast-msg';
+  msg.textContent = testo;
+  t.appendChild(msg);
+  let chiuso = false, timer = null;
+  const chiudi = (scaduto) => {
+    if (chiuso) return;
+    chiuso = true;
+    clearTimeout(timer);
+    t.classList.add('via');
+    setTimeout(() => t.remove(), 220);
+    if (scaduto && opz.onScaduto) { try { opz.onScaduto(); } catch (e) { console.warn(e); } }
+  };
+  t._chiudi = chiudi;
+  if (opz.azione) {
+    const b = document.createElement('button');
+    b.className = 'toast-azione';
+    b.textContent = opz.azione;
+    b.onclick = (e) => { e.stopPropagation(); if (chiuso) return; chiuso = true; clearTimeout(timer); t.remove(); if (opz.onAzione) opz.onAzione(); };
+    t.appendChild(b);
+  }
+  const x = document.createElement('button');
+  x.className = 'toast-x';
+  x.setAttribute('aria-label', 'Chiudi');
+  x.textContent = '✕';
+  x.onclick = (e) => { e.stopPropagation(); chiudi(true); };
+  t.appendChild(x);
+  box.appendChild(t);
+  const durata = opz.durata || Math.min(12000, 3000 + String(testo).length * 45);
+  timer = setTimeout(() => chiudi(true), durata);
+  return t;
+}
+
+window.alert = function (m) {
+  const s = String(m == null ? '' : m);
+  const positivo = /aggiornat|creat|salvat|ripristinat/i.test(s) && !/non |impossibile|errore|fallit/i.test(s);
+  mostraToast(s, { tipo: positivo ? 'ok' : 'avviso' });
+};
+
+// ── 2. ELIMINA CON "ANNULLA" ────────────────────────────────────────
+// Elimina subito e offre "Annulla" per qualche secondo. Le operazioni irreversibili
+// (es. cancellare il file allegato su Firebase) partono solo quando il messaggio scade.
+function finalizzaAnnullaPendente() {
+  if (_annullaPendente) { const t = _annullaPendente; _annullaPendente = null; t._chiudi(true); }
+}
+window._finalizzaAnnulla = finalizzaAnnullaPendente;
+
+function conAnnulla(messaggio, esegui, definitivo) {
+  finalizzaAnnullaPendente();
+  const prima = JSON.parse(JSON.stringify(state));
+  esegui();
+  const t = mostraToast(messaggio, {
+    tipo: 'info', azione: 'Annulla', durata: 7000,
+    onAzione: () => {
+      _annullaPendente = null;
+      state = prima;
+      salvaStato();
+      ridisegnaTutto();
+      if (typeof renderCaparre === 'function') try { renderCaparre(); } catch (e) {}
+      mostraToast('Ripristinato', { tipo: 'ok', durata: 2000 });
+    },
+    onScaduto: () => { if (_annullaPendente === t) _annullaPendente = null; if (definitivo) definitivo(); }
+  });
+  _annullaPendente = t;
+}
+// Se la pagina si chiude con un "Annulla" in sospeso, l'eliminazione diventa definitiva
+window.addEventListener('pagehide', finalizzaAnnullaPendente);
+
+function eliminaVoce(id) {
+  const v = (state.voci || []).find(x => x.id === id);
+  conAnnulla(`Voce ${v && v.numero ? 'N.' + v.numero + ' ' : ''}eliminata`, () => {
+    state.voci = state.voci.filter(v => v.id !== id);
+    state.collegamenti = (state.collegamenti || []).filter(c => c.voceId !== id);
+    salvaStato();
+    renderTabella();
+  });
+}
+
+function eliminaCollegamento(id) {
+  conAnnulla('Collegamento rimosso', () => {
+    state.collegamenti = (state.collegamenti || []).filter(c => c.id !== id);
+    salvaStato();
+    renderCollegamentiVoce();
+    renderTabella();
+  });
+}
+
+function rimuoviBudgetExtra(id) {
+  const b = (state.budgetExtra || []).find(x => x.id === id);
+  if (!b) return;
+  const nome = b.nome || '(categoria senza nome)';
+  const usata = (state.fatture || []).some(f => (f.righe || []).some(r => r.categoria === b.nome));
+  conAnnulla(usata ? `"${nome}" eliminata — le fatture che la usano non sono più conteggiate come extra` : `"${nome}" eliminata`, () => {
+    state.budgetExtra = state.budgetExtra.filter(x => x.id !== id);
+    salvaStato();
+    renderBudgetExtra();
+  });
+}
+
+async function eliminaFattura(id) {
+  const f = (state.fatture || []).find(x => x.id === id);
+  const fileIds = f ? [f.fileDocId, ...getPagamenti(f).map(p => p.fileDocId)].filter(Boolean) : [];
+  conAnnulla(`Fattura${f && f.numero ? ' n. ' + f.numero : ''}${f && f.fornitore ? ' (' + f.fornitore + ')' : ''} eliminata`, () => {
+    state.fatture = (state.fatture || []).filter(f => f.id !== id);
+    salvaStato();
+    renderTabelleFatture();
+  }, () => fileIds.forEach(fid => eliminaFileDaFirestore(fid).catch(() => {})));
+}
+
+function eliminaEstinzione(id) {
+  conAnnulla('Estinzione eliminata', () => {
+    mutState.estinzioni = mutState.estinzioni.filter(e => e.id !== id);
+    if (mutState.params) {
+      const p = mutState.params;
+      const { piano } = calcolaAmmortamento(p.capitale, p.tasso, p.nRate, p.dataInizio, mutState.estinzioni);
+      mutState.pianoEff = piano;
+      state.mutuo = { ...p, estinzioni: mutState.estinzioni };
+      salvaStato();
+    }
+    renderEstinzioni();
+    aggiornaMetrichePianoEff();
+    renderPianoAmmortamento();
+  });
+}
+
+function eliminaCaparra(id) {
+  conAnnulla('Caparra eliminata', () => {
+    state.acquisto.caparre = (state.acquisto?.caparre || []).filter(c => c.id !== id);
+    salvaStato();
+    renderCaparre();
+    aggiornaImposteRogito();
+    renderTabelleFatture();
+  });
+}
+
+function eliminaDetrPregr(id) {
+  conAnnulla('Detrazione eliminata', () => {
+    state.detrPregresse = (state.detrPregresse || []).filter(x => x.id !== id);
+    salvaStato();
+    renderDetrPregresse();
+    ricalcolaAgevolazioni();
+  });
+}
+
+async function eliminaDocumento(id) {
+  const d = (state.documenti || []).find(x => x.id === id);
+  const fileId = d && d.fileDocId;
+  conAnnulla(`"${d ? d.nome : 'Documento'}" eliminato`, () => {
+    state.documenti = (state.documenti || []).filter(d => d.id !== id);
+    salvaStato();
+    renderDocumenti();
+  }, fileId ? () => eliminaFileDaFirestore(fileId).catch(() => {}) : null);
+}
+
+// Conferma "Salvato" dopo i salvataggi principali (se la finestra si è chiusa = salvataggio riuscito)
+[['salvaVoce', 'modal-voce', 'Voce salvata'], ['salvaFattura', 'modal-fattura', 'Fattura salvata'],
+ ['salvaDocumento', 'modal-documento', 'Documento salvato'], ['salvaCaparra', 'modal-caparra', 'Caparra salvata'],
+ ['salvaEstinzione', 'modal-estinzione', 'Estinzione salvata'], ['salvaDetrazionePregr', 'modal-detr-pregr', 'Detrazione salvata']
+].forEach(([nome, modale, testo]) => {
+  const orig = window[nome];
+  if (typeof orig !== 'function') return;
+  window[nome] = async function () {
+    const r = await orig.apply(this, arguments);
+    if (!document.getElementById(modale)?.classList.contains('open')) mostraToast('✓ ' + testo, { tipo: 'ok', durata: 2200 });
+    return r;
+  };
+});
+
+// ── 3. TASTO "INDIETRO" E FINESTRE ──────────────────────────────────
+// Ogni pagina e ogni finestra aperta diventa un passo della cronologia del browser:
+// il gesto "indietro" del telefono chiude la finestra o torna alla pagina precedente.
+const PAGINE_VALIDE = new Set(Array.from(document.querySelectorAll('.page')).map(p => p.id.replace('page-', '')));
+const CHIUDI_MODALE = {
+  'modal-voce': () => chiudiModal(), 'modal-fattura': () => chiudiModalFattura(),
+  'modal-documento': () => chiudiModalDocumento(), 'modal-collegamenti': () => chiudiModalCollegamenti(),
+  'modal-csv': () => chiudiModalCSV(), 'modal-dettaglio-fattura': () => chiudiDettaglioFattura(),
+  'modal-preview-file': () => chiudiPreviewFile(), 'modal-preview-zip': () => chiudiPreviewZip(),
+  'modal-estinzione': () => chiudiModalEstinzione(), 'modal-caparra': () => chiudiModalCaparra(),
+  'modal-detr-pregr': () => chiudiModalDetrazionePregr(), 'modal-ricerca': () => chiudiRicerca()
+};
+let _paginaCorrente = 'dashboard';
+let _navDaPopstate = false;
+const _stackModali = [];        // finestre aperte che hanno un passo nella cronologia
+const _snapModali = {};         // valori dei campi all'apertura (per "modifiche non salvate")
+let _ignoraPop = 0;
+let _chiusuraDaPop = false;
+
+const _goToOriginale = goTo;
+goTo = function (page) {
+  if (!PAGINE_VALIDE.has(page)) page = 'dashboard';
+  _goToOriginale(page);
+  const cambiata = page !== _paginaCorrente;
+  _paginaCorrente = page;
+  if (!_navDaPopstate && cambiata) history.pushState({ page }, '', '#' + page);
+  else if (!_navDaPopstate) history.replaceState({ page }, '', '#' + page);
+};
+
+function valoriModale(m) {
+  return Array.from(m.querySelectorAll('input, select, textarea'))
+    .filter(el => el.type !== 'button' && el.type !== 'submit')
+    .map(el => el.type === 'checkbox' || el.type === 'radio' ? (el.checked ? '1' : '0') : el.type === 'file' ? String(el.files ? el.files.length : 0) : el.value)
+    .join('\u0001');
+}
+function modaleModificata(id) {
+  const m = document.getElementById(id);
+  return !!m && _snapModali[id] !== undefined && valoriModale(m) !== _snapModali[id];
+}
+// Esegue fn quando il browser ha finito di "tornare indietro" dopo la chiusura di una finestra
+// (altrimenti una nuova finestra aperta subito dopo verrebbe tolta dalla cronologia)
+function quandoStoriaPronta(fn, tentativi) {
+  tentativi = tentativi || 0;
+  // il primo giro aspetta sempre: la chiusura della finestra viene registrata subito dopo il clic
+  if (tentativi === 0 || (_ignoraPop > 0 && tentativi < 25)) { setTimeout(() => quandoStoriaPronta(fn, tentativi + 1), tentativi === 0 ? 0 : 20); return; }
+  fn();
+}
+function chiudiModaleById(id) {
+  const f = CHIUDI_MODALE[id];
+  if (f) f(); else document.getElementById(id)?.classList.remove('open');
+}
+
+// Osserva apertura/chiusura di tutte le finestre, qualunque funzione le apra
+const _osservatoreModali = new MutationObserver((records) => {
+  let indietro = 0;
+  for (const r of records) {
+    const m = r.target;
+    const aperta = m.classList.contains('open');
+    const eraAperta = (r.oldValue || '').split(/\s+/).includes('open');
+    if (aperta === eraAperta) continue;
+    if (aperta) {
+      setTimeout(() => { if (m.classList.contains('open')) _snapModali[m.id] = valoriModale(m); }, 150);
+      _stackModali.push(m.id);
+      if (indietro > 0) { indietro--; history.replaceState({ modal: m.id, page: _paginaCorrente }, ''); }
+      else history.pushState({ modal: m.id, page: _paginaCorrente }, '');
+      document.body.classList.add('modale-aperta');
+    } else {
+      delete _snapModali[m.id];
+      const i = _stackModali.lastIndexOf(m.id);
+      if (i >= 0) { _stackModali.splice(i, 1); if (!_chiusuraDaPop) indietro++; }
+      if (!document.querySelector('.modal-overlay.open')) document.body.classList.remove('modale-aperta');
+    }
+  }
+  if (indietro > 0) { _ignoraPop++; history.go(-indietro); }
+});
+document.querySelectorAll('.modal-overlay').forEach(m =>
+  _osservatoreModali.observe(m, { attributes: true, attributeFilter: ['class'], attributeOldValue: true }));
+
+window.addEventListener('popstate', (e) => {
+  if (_ignoraPop > 0) { _ignoraPop--; return; }
+  // Indietro con il menu "Altro" o il menu "+" aperti: chiudili
+  document.getElementById('mobile-more-menu')?.classList.remove('open');
+  chiudiMenuFab();
+  if (_stackModali.length) {
+    const id = _stackModali[_stackModali.length - 1];
+    if (modaleModificata(id) && !confirm('Hai modifiche non salvate. Chiudere comunque?')) {
+      history.pushState({ modal: id, page: _paginaCorrente }, '');
+      return;
+    }
+    _stackModali.pop();
+    _chiusuraDaPop = true;
+    try { chiudiModaleById(id); } finally { _chiusuraDaPop = false; }
+    return;
+  }
+  const page = (e.state && e.state.page) || location.hash.slice(1) || 'dashboard';
+  _navDaPopstate = true;
+  try { goTo(page); } finally { _navDaPopstate = false; }
+});
+
+// Tocco sullo sfondo scuro con modifiche in corso: chiedi prima di chiudere
+document.addEventListener('click', (e) => {
+  const m = e.target;
+  if (m && m.classList && m.classList.contains('modal-overlay') && modaleModificata(m.id)) {
+    if (!confirm('Hai modifiche non salvate. Chiudere comunque?')) e.stopImmediatePropagation();
+  }
+}, true);
+
+// Esc chiude la finestra in primo piano (da PC), con la stessa protezione
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && _stackModali.length && !e.defaultPrevented) {
+    const id = _stackModali[_stackModali.length - 1];
+    if (modaleModificata(id) && !confirm('Hai modifiche non salvate. Chiudere comunque?')) return;
+    chiudiModaleById(id);
+  }
+});
+
+// ── 4. PULSANTE "+" (inserimento rapido) ────────────────────────────
+function toggleMenuFab() {
+  const aperto = document.getElementById('fab-menu').classList.toggle('open');
+  document.getElementById('fab').classList.toggle('open', aperto);
+  document.getElementById('fab').setAttribute('aria-expanded', aperto ? 'true' : 'false');
+}
+function chiudiMenuFab() {
+  document.getElementById('fab-menu')?.classList.remove('open');
+  document.getElementById('fab')?.classList.remove('open');
+  document.getElementById('fab')?.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest || e.target.closest('#fab') || e.target.closest('#fab-menu')) return;
+  chiudiMenuFab();
+});
+function azioneFab(tipo) {
+  chiudiMenuFab();
+  if (tipo === 'fattura') { goTo('fatture'); apriModalFattura(); }
+  else if (tipo === 'documento') { goTo('documenti'); apriModalDocumento(); }
+  else if (tipo === 'foto') {
+    goTo('documenti'); apriModalDocumento();
+    const cam = document.getElementById('fab-camera');
+    cam.value = '';
+    cam.click(); // apre direttamente la fotocamera sul telefono
+  }
+  else if (tipo === 'voce') { goTo('computo'); apriModalVoce(); }
+  else if (tipo === 'caparra') { goTo('fatture'); apriModalCaparra(); }
+  else if (tipo === 'cerca') apriRicerca();
+}
+function fotoPerDocumento(input) {
+  if (!input.files || !input.files.length) return;
+  selezionaFileDocumento(input);
+}
+
+// ── 5. RICERCA UNICA ────────────────────────────────────────────────
+function normTesto(s) {
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function apriRicerca() {
+  chiudiMenuFab();
+  document.getElementById('mobile-more-menu')?.classList.remove('open');
+  const m = document.getElementById('modal-ricerca');
+  m.classList.add('open');
+  const inp = document.getElementById('ricerca-globale');
+  inp.value = '';
+  eseguiRicerca();
+  setTimeout(() => inp.focus(), 50);
+}
+function chiudiRicerca() { document.getElementById('modal-ricerca').classList.remove('open'); }
+
+function eseguiRicerca() {
+  const q = document.getElementById('ricerca-globale').value.trim();
+  const out = document.getElementById('ricerca-risultati');
+  if (q.length < 2) {
+    out.innerHTML = '<div class="ricerca-vuoto">Scrivi almeno 2 caratteri: fornitore, descrizione, numero fattura, nome documento, oppure un importo (es. 1.500).</div>';
+    return;
+  }
+  const parole = normTesto(q).split(/\s+/).filter(Boolean);
+  const numero = /^[\d.,€\s]+$/.test(q) ? parseNumIt(q, NaN) : NaN;
+  const corrisponde = (campi, importi) => {
+    const testo = normTesto(campi.filter(Boolean).join(' '));
+    if (parole.every(p => testo.includes(p))) return true;
+    return isFinite(numero) && numero > 0 && (importi || []).some(v => Math.abs((Number(v) || 0) - numero) < 0.995);
+  };
+  const gruppi = [];
+  const voci = (state.voci || []).filter(v => corrisponde([v.numero, v.descrizione, v.categoria, v.tariffa, v.note], [v.imponibile]));
+  if (voci.length) gruppi.push({ titolo: 'Voci del computo', righe: voci.map(v => ({
+    titolo: (v.numero ? 'N.' + v.numero + ' · ' : '') + (v.descrizione || '(senza descrizione)'),
+    sotto: [v.categoria, (typeof BADGE_STATO !== 'undefined' && BADGE_STATO[v.stato]) ? BADGE_STATO[v.stato][1] : v.stato].filter(Boolean).join(' · '),
+    azione: `goTo('computo');apriModalVoce('${v.id}')`
+  })) });
+  const fatture = (state.fatture || []).filter(f => corrisponde(
+    [f.numero, f.fornitore, f.note, f.descrizione, ...(f.righe || []).map(r => r.descrizione + ' ' + (r.categoria || '')), ...getPagamenti(f).map(p => p.nota)],
+    [f.totaleFattura, ...(f.righe || []).map(r => r.imponibile), ...getPagamenti(f).map(p => p.importo)]));
+  if (fatture.length) gruppi.push({ titolo: 'Fatture e pagamenti', righe: fatture.map(f => ({
+    titolo: (f.fornitore || 'Fattura') + (f.numero ? ' · n. ' + f.numero : ''),
+    sotto: [f.data ? new Date(f.data).toLocaleDateString('it-IT') : '', f.totaleFattura ? formatEur(f.totaleFattura) : ''].filter(Boolean).join(' · '),
+    azione: `goTo('fatture');apriDettaglioFattura('${f.id}')`
+  })) });
+  const caparre = (state.acquisto?.caparre || []).filter(c => corrisponde([c.descrizione, c.tipo, c.modalita], [c.importo]));
+  if (caparre.length) gruppi.push({ titolo: 'Caparre e acconti', righe: caparre.map(c => ({
+    titolo: c.descrizione || 'Caparra',
+    sotto: [c.data ? new Date(c.data).toLocaleDateString('it-IT') : '', formatEur(c.importo || 0)].filter(Boolean).join(' · '),
+    azione: `goTo('fatture');apriModalCaparra('${c.id}')`
+  })) });
+  const docs = (state.documenti || []).filter(d => corrisponde([d.nome, d.numero, d.note, d.tipo, d.posizione, d.fileName], []));
+  if (docs.length) gruppi.push({ titolo: 'Documenti', righe: docs.map(d => ({
+    titolo: d.nome || '(documento)',
+    sotto: [d.numero, d.data ? new Date(d.data).toLocaleDateString('it-IT') : '', d.scadenza ? 'scad. ' + new Date(d.scadenza).toLocaleDateString('it-IT') : ''].filter(Boolean).join(' · '),
+    azione: `goTo('documenti');apriModalDocumento('${d.id}')`
+  })) });
+
+  if (!gruppi.length) { out.innerHTML = `<div class="ricerca-vuoto">Nessun risultato per «${escHtml(q)}».</div>`; return; }
+  out.innerHTML = gruppi.map(g => `
+    <div class="ricerca-gruppo">${escHtml(g.titolo)} <span>${g.righe.length}</span></div>
+    ${g.righe.slice(0, 30).map(r => `<button class="ricerca-riga" onclick="chiudiRicerca();quandoStoriaPronta(()=>{${r.azione}})">
+      <span class="ricerca-titolo">${escHtml(r.titolo)}</span>
+      ${r.sotto ? `<span class="ricerca-sotto">${escHtml(r.sotto)}</span>` : ''}
+    </button>`).join('')}`).join('');
+}
+// Scorciatoie da PC: Ctrl/Cmd+K oppure "/" fuori dai campi di testo
+document.addEventListener('keydown', (e) => {
+  const inCampo = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+  if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !inCampo && !_stackModali.length)) {
+    e.preventDefault();
+    apriRicerca();
+  }
+});
+
+// ── 6. SCADENZE NEL CALENDARIO (.ics) ───────────────────────────────
+function icsTesto(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsData(iso) { return iso.replace(/-/g, ''); }
+function icsGiornoDopo(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+function creaIcs(eventi) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const righe = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Casa Nostra//Scadenze//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  eventi.forEach(ev => {
+    righe.push('BEGIN:VEVENT', 'UID:' + ev.uid + '@casa-nostra', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + icsData(ev.data), 'DTEND;VALUE=DATE:' + icsGiornoDopo(ev.data),
+      'SUMMARY:' + icsTesto(ev.titolo), 'DESCRIPTION:' + icsTesto(ev.descrizione || ''),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsTesto(ev.titolo), 'TRIGGER:-P3D', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsTesto(ev.titolo), 'TRIGGER:PT9H', 'END:VALARM',
+      'END:VEVENT');
+  });
+  righe.push('END:VCALENDAR');
+  return righe.join('\r\n');
+}
+async function scaricaIcs(eventi, nomeFile) {
+  const testo = creaIcs(eventi);
+  const file = new File([testo], nomeFile, { type: 'text/calendar' });
+  // Sul telefono, se possibile, usa la condivisione (permette di aprirlo con il Calendario)
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|iPhone|iPad|Android/i.test(navigator.userAgent)) {
+    try { await navigator.share({ files: [file], title: nomeFile }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url; a.download = nomeFile;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  mostraToast('📅 File calendario scaricato: aprilo per aggiungere ' + (eventi.length === 1 ? 'la scadenza' : 'le ' + eventi.length + ' scadenze') + ' (promemoria 3 giorni prima)', { tipo: 'ok' });
+}
+function eventoDaDocumento(d) {
+  return { uid: 'doc-' + d.id, data: d.scadenza, titolo: '⏰ Scadenza: ' + (d.nome || 'documento'),
+    descrizione: [d.numero ? 'N. ' + d.numero : '', d.note || '', 'Da Casa Nostra — Documenti'].filter(Boolean).join('\n') };
+}
+function scadenzaInCalendario(id) {
+  const d = (state.documenti || []).find(x => x.id === id);
+  if (!d || !d.scadenza) { mostraToast('Questo documento non ha una data di scadenza.', { tipo: 'avviso' }); return; }
+  scaricaIcs([eventoDaDocumento(d)], 'scadenza-' + normTesto(d.nome).replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '.ics');
+}
+function scadenzaModaleInCalendario() {
+  const data = document.getElementById('doc-scadenza').value;
+  const nome = document.getElementById('doc-nome').value.trim() || 'documento';
+  if (!data) { mostraToast('Imposta prima la data di scadenza.', { tipo: 'avviso' }); return; }
+  scaricaIcs([{ uid: 'doc-' + (editingDocumentoId || uid()), data, titolo: '⏰ Scadenza: ' + nome, descrizione: 'Da Casa Nostra — Documenti' }], 'scadenza.ics');
+}
+function tutteLeScadenzeInCalendario() {
+  const oggi = new Date().toISOString().slice(0, 10);
+  const docs = (state.documenti || []).filter(d => d.scadenza && d.scadenza >= oggi);
+  if (!docs.length) { mostraToast('Nessuna scadenza futura tra i documenti.', { tipo: 'avviso' }); return; }
+  scaricaIcs(docs.map(eventoDaDocumento), 'scadenze-casa.ics');
+}
+
+// ── 7. SINTESI IN CIMA ALLA DASHBOARD ───────────────────────────────
+function prossimaScadenza() {
+  const oggi = new Date().toISOString().slice(0, 10);
+  return (state.documenti || []).filter(d => d.scadenza && d.scadenza >= oggi)
+    .sort((a, b) => a.scadenza.localeCompare(b.scadenza))[0] || null;
+}
+function aggiornaSintesiDashboard() {
+  const box = document.getElementById('dash-sintesi');
+  if (!box) return;
+  try {
+    const { totPagato, totDaPagare } = calcolaPagatoResiduoFatture(fattureAttive());
+    const budget = calcolaTotaliComputo().totFinale + calcolaPrevistoTotaleExtra();
+    const perc = budget > 0 ? Math.round(totPagato / budget * 100) : 0;
+    document.getElementById('sint-pagato').textContent = formatEurK(totPagato);
+    document.getElementById('sint-pagato-sub').textContent = budget > 0 ? perc + '% del budget' : '';
+    document.getElementById('sint-budget').textContent = budget > 0 ? formatEurK(budget) : '—';
+    document.getElementById('sint-dapagare').textContent = totDaPagare > 0.01 ? formatEurK(totDaPagare) : '—';
+    const s = prossimaScadenza();
+    const sc = document.getElementById('sint-scadenza');
+    if (s) {
+      const giorni = Math.round((new Date(s.scadenza + 'T12:00:00') - new Date(new Date().toISOString().slice(0, 10) + 'T12:00:00')) / 86400000);
+      sc.innerHTML = `⏰ <strong>${escHtml(s.nome || 'Documento')}</strong> — ${new Date(s.scadenza).toLocaleDateString('it-IT')} <span>(${giorni === 0 ? 'oggi' : giorni === 1 ? 'domani' : 'tra ' + giorni + ' giorni'})</span>`;
+      sc.onclick = () => { goTo('documenti'); apriModalDocumento(s.id); };
+      sc.style.display = '';
+    } else sc.style.display = 'none';
+  } catch (e) { console.warn('Sintesi dashboard:', e); }
+}
+const _aggiornaDashboardOriginale = aggiornaDashboard;
+aggiornaDashboard = function () {
+  const r = _aggiornaDashboardOriginale.apply(this, arguments);
+  aggiornaSintesiDashboard();
+  return r;
+};
+
+// ── 8. AVVIO: pagina dall'indirizzo (#fatture…) e cronologia iniziale ──
+document.addEventListener('DOMContentLoaded', () => {
+  const iniziale = location.hash.slice(1);
+  history.replaceState({ page: 'dashboard' }, '', '#dashboard');
+  if (iniziale && iniziale !== 'dashboard' && PAGINE_VALIDE.has(iniziale)) {
+    // aspetta che l'init principale abbia disegnato tutto
+    const attendi = () => window._appInizializzata ? goTo(iniziale) : setTimeout(attendi, 50);
+    attendi();
+  }
+  aggiornaSintesiDashboard();
+});
+
+// ── 9. APP INSTALLABILE E OFFLINE (service worker) ──────────────────
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker non registrato:', e.message));
+  });
+}
 </script>
 <script>
 // Selettore tema: disegna le opzioni da window.TEMI (definito nello <head>) e applica la scelta
