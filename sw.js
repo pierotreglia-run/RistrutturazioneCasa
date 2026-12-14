@@ -1,8 +1,8 @@
-// Service worker di Casa Nostra: permette di aprire l'app anche senza rete.
+// Service worker di Mattone: permette di aprire l'app anche senza rete.
 // - Pagina: prima la rete (così vedi sempre l'ultima versione), se manca usa la copia salvata.
 // - Librerie Firebase (versione fissa): dalla copia salvata, scaricate una sola volta.
 // - Dati Firestore/Auth: mai in cache, li gestisce Firebase.
-const CACHE = 'casa-nostra-v1';
+const CACHE = 'mattone-v3';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
-<title>Casa — Gestione Ristrutturazione</title>
+<title>Mattone — Ristrutturazione sotto controllo</title>
 
 <!-- iOS: comportamento da app quando aggiunta a Home Screen -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Casa">
+<meta name="apple-mobile-web-app-title" content="Mattone">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" data-auto="#f7f6f3" data-media="(prefers-color-scheme: light)">
@@ -54,8 +54,8 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) applicaTema(e.newValue || 'auto', false); });
 })();
 </script>
-<link rel="apple-touch-icon" href="data:image/png;base64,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2vR3Lz72ekEYaJvzSZHJAUITml/IgT3wHVCJPvU7QvqE9B22Egx7P/SVMQbS6Pn0Y5UDAEEI6Tv2NueTopEDuHDM2IQFS8bN+yobeEUnav6oa2cAePYw8rmffNhzaxMq6a903n1EoXKsGR+/D9WACweRAZdaEFXRPMawkOXIKcRC1PyVEKg6nh+q3F4PtNZDw45QCqiUc0iPgnqwBo6jcBAZQ9ce8NsHn8KVA0DkFuqhco63eK/33UXXOuKupj4X28dbOdjXrew27QLtSAp1Kousq3kNCJEzugOD43v14QRefIyfjkpxzZ9o3WbG9vGCfKRyIcqBqIQRbNn6ZOJAo+arQNd+dyAouD/fgECWfWAZAABvXvubgo1CClEOhsiFbsb3blv9LcdOaoFqAJk9JeMEfHfz/+KMMWmENX909+u/3N/wpDTChTnLHfxn2fcXAOFY8UD1xInzl0RHnyG0Utqnisn2nbtf/+X++pXCFyrAASVL4crBsnsSHVM5aX90rJB+RFWIne8AAEh17kbXkka4kI0v3NkKYwxRcakLzWclDmQH6Xy36ITBpQEyz8/3OyoFLQdjPfnynh2LpUQBPN/vqBS8HFkKdVQubQpytkIUBiQH4QnJQXhCchCekByEJyQH4QnJQXhCchCekByEJyQH4QnJQXhCchCekByEJyQH4QnJQXhCchCekByEJyQH4QnJQXhCchCekByEJyQH4QnJQXhCchCekByEJyQH4QnJQXhCchCekByEJyQH4QnJQXhCchCekByEJ/8Pv095emF2drwAAAAASUVORK5CYII=">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAADaUlEQVR4nO1WW2tcVRRe39r7nJnJdIJJrIkxXkhJabWx2ojUQB9a9EVRoqXEaxVEW0R9EBTB21/wAj7kxUs10QdjRbBg8cULRcylVksVxUoarZdMx7Q5c2bOviwfJtXazC1iQMHFfjicdfb61lp7fd/Z6OnpoZU0XtHo/wP8KwD0Mr4FQCAiISLx/zAAWDlT8q4MIqhQBRnxrpmNTbUIrE1cSLd2D9z2xsBd4y3tvUkxD24quUYAAMBJ9GvHmm2Duz9gnfK2PLhrf+f6G5OFXwAmNIhQzw1W4l0SF3q3PHL1PeOz06MTe26Zen346CcvDtwx2nfd06Y0L86AVb0gtaQCrG35FOt0/9DznetvOPT2gz8eHAta2kFIormuy4Y27hjJH/340Fu7bfmkTrWKt8sAAOukmM+dd+mm219jFUyN7Tx5/POwpUPEkRCUTqJ8dvXaTbe+qlOrJkfvnJ+dCLPnVsWoDpAU892X7+gfeuHnr/Z9Mf6ATRaCdKt3f+5npW15ASrYcNOzF1wxfPjdR49NvhJm2ghcGeN6ACKub+sTlwzumvns5Z++3Ms6zTpcOpRgJc7YJOpcd/3F19w/Ozn69ftPLc21yqiBOJXrPPjmvV3926/auTcp5gEQ4azUKrkEmbYT3380PXZ398ZhsPbOAGjUIhFnIgK2PDw98+nIsYmXwmy7+LOpC2ZT/K1rw81925788LkrrYl0mMOSFlUjC6BTrSJOvHEmNnEBzOIdgU9LhZB4sDJxwZlIvOEgE7CqWmV1Nop4EU8EQEEF4ABQzpadjYmIdZp1GmCoANBEIPEiHqhCiIZ0FxIhIu+SbMeaVavXESia+zaa+wY6RSJVDmaZAEQgAN4la699Bqy8S3QqN7Fne8XV0JoSOxGqlH/kvccOv/OQOAvWDXOvWMMKcHoREQWZtjOU5y+uvwEAIvK25G1cWeKNS4ouicRbb2MS523sbYlI6sDUEjuIt5vv25/KdcWFGVahiGtp7y2fOi7eZc65MDrxHYi9N+nc+c4UD4xs9c4uJUHtCkAi/si+x9su2rwoEoC3ZVYBEbwrs05X/pxgNf/DlDMl1mFl3pqsgIjgTNHb0hkvsBjijwciImKdUkG21pnXOQPRYZZSuUbTssiyWu56UyTim7891LL//sVrxQF+B/4riWRMbTthAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
 <!-- Firebase SDK -->
 <script>
   // Risolta dal modulo Firebase appena si sa se l'utente è autenticato (utente oppure null).
@@ -1524,6 +1524,7 @@
   #sync-pill.ok { color: var(--success); background: var(--success-light); }
   #sync-pill.attesa { color: var(--warning); background: var(--warning-light); cursor: pointer; }
   #sync-pill.errore, #sync-pill.conflitto { color: var(--danger); background: var(--danger-light); cursor: pointer; }
+  @media (min-width: 769px) { #sync-pill { top: auto; right: auto; bottom: 14px; left: 14px; max-width: 200px; } } /* su PC in basso nella barra laterale: non copre i bottoni */
 </style>
 </head>
 <body>
@@ -1531,8 +1532,8 @@
 <!-- ══ LOGIN (una volta per dispositivo) ══ -->
 <div id="login-overlay" style="display:none">
   <form class="login-box" onsubmit="eseguiLogin(event)">
-    <div style="font-size:32px;line-height:1">🏠</div>
-    <h2>Casa Nostra</h2>
+    <div style="display:flex;justify-content:center"><svg width="56" height="56" aria-hidden="true" style="flex:none;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs>  <linearGradient id="g56" x1="0" y1="0" x2="0" y2="1">   <stop offset="0" stop-color="#D86B3D"/>   <stop offset="1" stop-color="#B4472A"/>  </linearGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#g56)"/> <path d="M100 246 L256 112 L412 246" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/> <g fill="#fff">  <rect x="146" y="262" width="104" height="44" rx="9"/>  <rect x="262" y="262" width="104" height="44" rx="9"/>  <rect x="146" y="318" width="46" height="44" rx="9"/>  <rect x="204" y="318" width="104" height="44" rx="9"/>  <rect x="320" y="318" width="46" height="44" rx="9"/>  <rect x="146" y="374" width="104" height="44" rx="9"/>  <rect x="262" y="374" width="104" height="44" rx="9"/> </g></svg></div>
+    <h2>Mattone</h2>
     <p>Accedi per sincronizzare i dati tra PC e telefono. Il login viene ricordato su questo dispositivo.</p>
     <input type="email" id="login-email" autocomplete="username" placeholder="Email" required>
     <input type="password" id="login-password" autocomplete="current-password" placeholder="Password" required>
@@ -1545,8 +1546,8 @@
 <!-- ══ NAVIGATION ══ -->
 <nav>
   <div class="nav-brand">
-    <h1>🏠 Casa Nostra</h1>
-    <p>Gestione ristrutturazione</p>
+    <h1 style="display:flex;align-items:center;gap:8px"><svg width="26" height="26" aria-hidden="true" style="flex:none;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <defs>  <linearGradient id="g26" x1="0" y1="0" x2="0" y2="1">   <stop offset="0" stop-color="#D86B3D"/>   <stop offset="1" stop-color="#B4472A"/>  </linearGradient> </defs> <rect width="512" height="512" rx="112" fill="url(#g26)"/> <path d="M100 246 L256 112 L412 246" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/> <g fill="#fff">  <rect x="146" y="262" width="104" height="44" rx="9"/>  <rect x="262" y="262" width="104" height="44" rx="9"/>  <rect x="146" y="318" width="46" height="44" rx="9"/>  <rect x="204" y="318" width="104" height="44" rx="9"/>  <rect x="320" y="318" width="46" height="44" rx="9"/>  <rect x="146" y="374" width="104" height="44" rx="9"/>  <rect x="262" y="374" width="104" height="44" rx="9"/> </g></svg>Mattone</h1>
+    <p>Ristrutturazione sotto controllo</p>
   </div>
   <div class="nav-links">
     <div class="nav-link nav-cerca" onclick="apriRicerca()" title="Ctrl+K">
@@ -1704,9 +1705,9 @@
         <div class="page-subtitle" id="dash-subtitle">Panoramica del progetto</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" onclick="esportaDashboardExcel()">
+        <button class="btn" onclick="esportaDashboardExcel()" title="Excel valutazioni: simulazione, mutuo con estinzioni modificabili, detrazioni">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.11"/></svg>
-          Esporta Excel
+          Excel valutazioni
         </button>
         <button class="btn btn-primary" onclick="aggiornaDashboard()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
@@ -2221,7 +2222,7 @@
     <div class="card">
       <div class="card-header"><span class="card-title">Informazioni</span></div>
       <div class="card-body" style="font-size:13px;color:var(--text-2)">
-        <div style="margin-bottom:6px">🏠 <strong>Casa Nostra</strong> — Gestione ristrutturazione</div>
+        <div style="margin-bottom:6px"><strong>Mattone</strong> — ristrutturazione sotto controllo</div>
         <div style="margin-bottom:6px">Dati sincronizzati su Firebase (Google Cloud) e salvati localmente nel browser · I PDF delle fatture possono essere inviati all'API Anthropic per l'estrazione automatica dei dati</div>
         <div id="info-dimensione-dati" style="font-size:12px;color:var(--text-3)">—</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:0.5px solid var(--border)">
@@ -3003,9 +3004,9 @@
         <div class="page-subtitle">Piano di ammortamento, estinzioni anticipate e simulazione rimborsi 730</div>
       </div>
       <div class="flex-gap">
-        <button class="btn" id="btn-mutuo-esporta" style="display:none" onclick="esportaPianoMutuoExcel()">
+        <button class="btn" id="btn-mutuo-esporta" style="display:none" onclick="esportaDashboardExcel()" title="Excel valutazioni: piano con estinzioni modificabili, detrazioni e simulazione">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.11"/></svg>
-          Esporta Excel
+          Excel valutazioni
         </button>
         <button class="btn btn-primary" onclick="calcolaMutuo()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
@@ -4779,6 +4780,24 @@ async function recuperaBytesFileFirestore(fileDocId) {
   return { bytes: res.bytes, estensione: res.estensione };
 }
 
+// Librerie caricate solo quando servono (una volta sola, anche con più clic ravvicinati)
+let _promessaExcelJS = null;
+function caricaExcelJS() {
+  if (window.ExcelJS) return Promise.resolve();
+  if (!_promessaExcelJS) _promessaExcelJS = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+    script.onload = resolve;
+    script.onerror = () => { _promessaExcelJS = null; script.remove(); reject(new Error('Impossibile caricare la libreria Excel. Verifica la connessione.')); };
+    document.head.appendChild(script);
+  });
+  return _promessaExcelJS;
+}
+// Carica ExcelJS e poi esegue la funzione che costruisce il file, mostrando eventuali errori
+function conExcelJS(costruisci) {
+  return caricaExcelJS().then(costruisci).catch(e => { console.error(e); alert(e.message || 'Errore durante la creazione del file Excel.'); });
+}
+
 function caricaJSZip() {
   return new Promise((resolve, reject) => {
     if (window.JSZip) { resolve(); return; }
@@ -5669,8 +5688,8 @@ function scaricaCSV(contenuto, nomeFile) {
   const a = document.createElement('a');
   a.href = url;
   a.download = nomeFile;
-  a.click();
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // revocare subito può annullare il download (Safari/iPhone)
 }
 
 function scaricaTemplate() {
@@ -5696,57 +5715,11 @@ function scaricaTemplate() {
   scaricaCSV(int + esempi, 'computo-template.csv');
 }
 
-function esportaCSV() {
-  if (!state.voci.length) { alert('Nessuna voce da esportare.'); return; }
-  const int = 'N°;Tariffa;Descrizione Lavoro;U.M.;Quantità;Prezzo Unit. (€);Importo (€);Categoria;Agevolazione;IVA 10%;Totale voce;Stato;Data inizio;Data fine;Note\n';
-  const righe = state.voci.map(v => {
-    const iva = v.imponibile * 0.10;
-    const tot = v.imponibile + iva;
-    return [
-      v.numero || '',
-      v.tariffa || '',
-      `"${(v.descrizione||'').replace(/"/g,'""')}"`,
-      v.um || '',
-      v.quantita != null ? String(v.quantita).replace('.',',') : '',
-      v.prezzoUnit != null ? v.prezzoUnit.toFixed(2).replace('.',',') : '',
-      v.imponibile.toFixed(2).replace('.',','),
-      v.categoria,
-      AGEV_LABEL[v.agevolazione] || v.agevolazione,
-      iva.toFixed(2).replace('.',','),
-      tot.toFixed(2).replace('.',','),
-      v.stato,
-      v.dataInizio || '',
-      v.dataFine || '',
-      `"${(v.note||'').replace(/"/g,'""')}"`
-    ].join(';');
-  });
-  const t = calcolaTotaliComputo();
-  const sp = ';;;;;;;';
-  const totali = [
-    '',
-    `${sp}"TOTALE IMPONIBILE LAVORI";;;${t.totImp.toFixed(2).replace('.',',')}`,
-    `${sp}"IVA 10% SU LAVORI";;;${t.totIva.toFixed(2).replace('.',',')}`,
-    `${sp}"TOTALE LAVORI";;;${t.totLavori.toFixed(2).replace('.',',')}`,
-    `${sp}"ONORARI TECNICO (8%)";;;${t.onorariNetti.toFixed(2).replace('.',',')}`,
-    `${sp}"IVA 22% SU ONORARI";;;${t.ivaOnorari.toFixed(2).replace('.',',')}`,
-    `${sp}"COSTO TOTALE INTERVENTO";;;${t.totFinale.toFixed(2).replace('.',',')}`
-  ].join('\n');
-  const oggi = new Date().toISOString().slice(0,10);
-  scaricaCSV(int + righe.join('\n') + '\n' + totali, `computo-${oggi}.csv`);
-}
-
 // ══════════════════════════════════════════
 //  EXPORT EXCEL DASHBOARD (simulatore con formule vive)
 // ══════════════════════════════════════════
 function esportaDashboardExcel() {
-  if (!state.voci?.length) { alert('Carica prima il computo metrico.'); return; }
-  if (!window.ExcelJS) {
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    s.onload = () => _buildExcelDashboard();
-    s.onerror = () => alert('Impossibile caricare la libreria Excel. Verifica la connessione.');
-    document.head.appendChild(s);
-  } else _buildExcelDashboard();
+  conExcelJS(_buildExcelDashboard);
 }
 
 async function _buildExcelDashboard() {
@@ -5872,6 +5845,10 @@ async function _buildExcelDashboard() {
   line(r++, 'Esito', F(`IF(B${R.saldo}>=0,"Fattibile","Risorse insufficienti")`, saldoV >= 0 ? 'Fattibile' : 'Risorse insufficienti'), { fmt: '@' });
   ws.views = [{ showGridLines: false, state: 'frozen', ySplit: 2 }];
 
+  // Fogli creati qui per l'ordine delle schede; vengono compilati più sotto
+  const wm = wb.addWorksheet('Mutuo', { views: [{ showGridLines: false }] });
+  const wp = wb.addWorksheet('Piano mutuo', { views: [{ showGridLines: false, state: 'frozen', ySplit: 5 }], pageSetup: { orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+  const wd = wb.addWorksheet('Detrazioni', { views: [{ showGridLines: false }], pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
   // ───────── Computo ─────────
   const wc = wb.addWorksheet('Computo', { views: [{ showGridLines: false, state: 'frozen', ySplit: 4 }], pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
   wc.columns = [6, 14, 52, 7, 11, 13, 15, 15, 15, 14, 15, 16].map(w => ({ width: w }));
@@ -5901,27 +5878,263 @@ async function _buildExcelDashboard() {
   Object.entries(tv).forEach(([col, val]) => { const x = wc.getCell(`${col}${tr}`); x.value = F(`SUM(${col}5:${col}${4 + n})`, val); x.numFmt = EUR; });
   wc.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4 + n, column: 12 } };
 
-  // ───────── Mutuo ─────────
-  const wm = wb.addWorksheet('Mutuo', { views: [{ showGridLines: false }] });
-  wm.columns = [{ width: 40 }, { width: 18 }, { width: 50 }];
-  titolo(wm, 'MUTUO', 'Modifica i parametri (giallo): il netto erogato alimenta il foglio Simulazione', 3);
+  // ═════════ MUTUO: parametri, esito con estinzioni, riepilogo annuo ═════════
+  const PMAX = 480, P0 = 6, PL = P0 + PMAX - 1;            // piano fino a 40 anni (righe 6..485)
+  const dataInizioStr = /^\d{4}-\d{2}/.test(mut.dataInizio || '') ? mut.dataInizio : new Date().toISOString().slice(0, 7);
+  const [y0, m0] = dataInizioStr.split('-').map(Number);
+  const tipoEst = mut.tipoEst === 'rata' ? 'rata' : 'durata';
+  const estPerRiga = new Array(PMAX).fill(0);
+  (mut.estinzioni || []).forEach(e => {
+    const [y, m] = String(e.data || '').split('-').map(Number);
+    const idx = (y - y0) * 12 + (m - m0);
+    if (idx >= 0 && idx < PMAX) estPerRiga[idx] += Number(e.importo) || 0;
+  });
+  // Calcolo "specchio" in JS delle stesse formule: serve come valore già pronto nelle celle
+  // (anteprime su telefono che non ricalcolano) e come controllo incrociato.
+  const nRate = durata * 12, rm = tasso / 12;
+  const pianoX = [];
+  { let sp = cap, rp = 0, ep = 0;
+    for (let i = 1; i <= PMAX; i++) {
+      let rata = 0, int = 0, cq = 0, est = 0, sal = 0;
+      if (sp > 0.005) {
+        const rest = nRate - (i - 1);
+        if (i === 1) rata = rataMut;
+        else if (tipoEst === 'rata' && ep > 0 && rest > 0) rata = rm > 0 ? sp * rm / (1 - Math.pow(1 + rm, -rest)) : sp / rest;
+        else rata = rp;
+        rata = Math.min(rata, sp * (1 + rm));   // l'ultima rata chiude solo il debito residuo
+        int = sp * rm; cq = Math.min(rata - int, sp);
+        est = Math.max(0, Math.min(estPerRiga[i - 1], sp - cq));
+        sal = Math.max(0, sp - cq - est);
+      }
+      const mi = (m0 - 1) + (i - 1);
+      pianoX.push({ i, anno: y0 + Math.floor(mi / 12), data: new Date(Date.UTC(y0 + Math.floor(mi / 12), mi % 12, 1)), rata, int, cq, est, sal });
+      sp = sal; rp = rata; ep = est;
+    }
+  }
+  const sumP = k => pianoX.reduce((s, r) => s + r[k], 0);
+  const nEff = pianoX.filter(r => r.rata > 0).length;
+
+  wm.columns = [{ width: 52 }, { width: 18 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 16 }, { width: 18 }, { width: 18 }];
+  titolo(wm, 'MUTUO', 'Parametri in giallo. Le estinzioni anticipate si scrivono nel foglio "Piano mutuo" (colonna gialla): tutto si ricalcola', 8);
   const ml = (rr, lab, val, o = {}) => {
     const a = wm.getCell(rr, 1), b = wm.getCell(rr, 2);
     a.value = lab; b.value = val; b.numFmt = o.fmt || EUR;
     a.font = font({ bold: !!o.bold }); b.font = font({ bold: !!o.bold, color: o.input ? { argb: 'FF1F4FBF' } : undefined });
     a.alignment = { indent: 1 }; b.alignment = { horizontal: 'right' }; a.border = b.border = border;
     if (o.input) b.fill = fill(INPUT); if (o.bold) a.fill = b.fill = fill(TOT);
+    if (o.note) { wm.mergeCells(rr, 3, rr, 8); const c = wm.getCell(rr, 3); c.value = o.note; c.font = font({ size: 9, italic: true, color: { argb: 'FF777777' } }); c.alignment = { vertical: 'middle', wrapText: true }; }
   };
+  const secM = (rr, txt) => { wm.mergeCells(rr, 1, rr, 8); const c = wm.getCell(rr, 1); c.value = txt; c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill('FF5B6B82'); c.alignment = { indent: 1 }; };
+  const totIntBase = rataMut * durata * 12 - cap;
+  // Righe 4-13: posizioni fisse (il foglio Simulazione legge Mutuo!B10)
   ml(4, 'Capitale finanziato', cap, { input: true });
-  ml(5, 'Durata (anni)', durata, { input: true, fmt: '0' });
+  ml(5, 'Durata (anni)', durata, { input: true, fmt: '0', note: 'Massimo 40 anni (righe del piano)' });
   ml(6, 'Tasso annuo', tasso, { input: true, fmt: '0.000%' });
   ml(7, 'Aliquota imposta sostitutiva', aliq, { input: true, fmt: '0.00%' });
   ml(8, 'Istruttoria / spese', istr, { input: true });
   ml(9, 'Imposta sostitutiva', F('ROUND(B4*B7,2)', imposta));
   ml(10, 'NETTO EROGATO', F('B4-B9-B8', nettoMut), { bold: true });
-  ml(11, 'Rata mensile', F('IF(B5=0,0,IF(B6=0,B4/(B5*12),-PMT(B6/12,B5*12,B4)))', rataMut));
-  ml(12, 'Totale interessi', F('B11*B5*12-B4', rataMut * durata * 12 - cap));
-  ml(13, 'Costo totale (capitale + interessi)', F('B11*B5*12', rataMut * durata * 12));
+  ml(11, 'Rata mensile iniziale', F('IF(B5=0,0,IF(B6=0,B4/(B5*12),-PMT(B6/12,B5*12,B4)))', rataMut));
+  ml(12, 'Totale interessi SENZA estinzioni', F('B11*B5*12-B4', totIntBase));
+  ml(13, 'Costo totale SENZA estinzioni (capitale + interessi)', F('B11*B5*12', rataMut * durata * 12));
+  ml(15, 'Data prima rata', new Date(Date.UTC(y0, m0 - 1, 1)), { input: true, fmt: 'mm/yyyy' });
+  ml(16, 'Con un\'estinzione anticipata riduci…', tipoEst, { input: true, fmt: '@', note: '"durata" = stessa rata, finisci prima · "rata" = stessa scadenza, rata più bassa' });
+  wm.getCell(16, 2).dataValidation = { type: 'list', allowBlank: false, formulae: ['"durata,rata"'] };
+  secM(18, 'ESITO CON LE ESTINZIONI ANTICIPATE');
+  const totEst = sumP('est'), totIntEff = sumP('int');
+  ml(19, 'Totale estinzioni anticipate', F(`'Piano mutuo'!H4`, totEst));
+  ml(20, 'Totale interessi CON estinzioni', F(`'Piano mutuo'!E4`, totIntEff));
+  ml(21, 'INTERESSI RISPARMIATI', F('B12-B20', totIntBase - totIntEff), { bold: true });
+  ml(22, 'Numero di rate effettive', F(`COUNTIF('Piano mutuo'!D${P0}:D${PL},">0")`, nEff), { fmt: '0' });
+  ml(23, 'Durata effettiva', F('INT(B22/12)&" anni e "&MOD(B22,12)&" mesi"', `${Math.floor(nEff / 12)} anni e ${nEff % 12} mesi`), { fmt: '@' });
+  ml(24, 'Ultima rata', F(`IF(B22>0,INDEX('Piano mutuo'!B${P0}:B${PL},B22),"")`, nEff ? pianoX[nEff - 1].data : ''), { fmt: 'mm/yyyy' });
+  ml(25, 'Rata finale', F(`IF(B22>0,INDEX('Piano mutuo'!D${P0}:D${PL},B22),0)`, nEff ? pianoX[nEff - 1].rata : 0), { note: 'Diversa dalla rata iniziale solo se riduci la rata' });
+  ml(26, 'COSTO TOTALE CON ESTINZIONI (capitale + interessi + oneri)', F('B4+B20+B8+B9', cap + totIntEff + istr + imposta), { bold: true });
+
+  secM(28, 'RIEPILOGO PER ANNO');
+  const hM = ['Anno', 'Rate pagate', 'Interessi', 'Quota capitale', 'Estinzioni', 'Totale versato', 'Debito a fine anno', 'Detraz. interessi 19%'];
+  wm.getRow(29).values = hM;
+  hM.forEach((_, i) => { const c = wm.getCell(29, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(SLATE); c.border = border; c.alignment = { horizontal: i ? 'right' : 'left', wrapText: true, vertical: 'middle' }; });
+  wm.getRow(29).height = 26;
+  const PR = `'Piano mutuo'!`, rng = col => `${PR}$${col}$${P0}:$${col}$${PL}`;
+  for (let k = 0; k <= 40; k++) {
+    const rr = 30 + k, anno = y0 + k;
+    const righe = pianoX.filter(r => r.anno === anno);
+    const s = key => righe.reduce((t, r) => t + r[key], 0);
+    const capFinoA = pianoX.filter(r => r.anno <= anno).reduce((t, r) => t + r.cq + r.est, 0);
+    const vals = [
+      k === 0 ? F('YEAR(B15)', anno) : F(`A${rr - 1}+1`, anno),
+      F(`COUNTIFS(${rng('C')},A${rr},${rng('D')},">0")`, righe.filter(r => r.rata > 0).length),
+      F(`SUMIFS(${rng('E')},${rng('C')},A${rr})`, s('int')),
+      F(`SUMIFS(${rng('F')},${rng('C')},A${rr})`, s('cq')),
+      F(`SUMIFS(${rng('H')},${rng('C')},A${rr})`, s('est')),
+      F(`SUMIFS(${rng('D')},${rng('C')},A${rr})+E${rr}`, s('rata') + s('est')),
+      F(`MAX(0,$B$4-SUMIFS(${rng('F')},${rng('C')},"<="&A${rr})-SUMIFS(${rng('H')},${rng('C')},"<="&A${rr}))`, Math.max(0, cap - capFinoA)),
+      F(`0.19*MIN(C${rr},4000)`, 0.19 * Math.min(s('int'), 4000))
+    ];
+    wm.getRow(rr).values = vals;
+    for (let c = 1; c <= 8; c++) { const x = wm.getCell(rr, c); x.font = font(); x.border = border; if (k % 2) x.fill = fill(ZEBRA); x.numFmt = c === 1 ? '0' : c === 2 ? '0' : EUR; x.alignment = { horizontal: c === 1 ? 'left' : 'right', indent: c === 1 ? 1 : 0 }; }
+  }
+  wm.addConditionalFormatting({ ref: 'A30:H70', rules: [{ type: 'expression', formulae: ['AND($B30=0,$E30=0)'], style: { font: { color: { argb: 'FFBBBBBB' } } } }] });
+
+  // ═════════ PIANO MUTUO: una riga per rata, estinzioni modificabili ═════════
+  wp.columns = [7, 11, 8, 14, 14, 15, 16, 16, 16].map(w => ({ width: w }));
+  titolo(wp, 'PIANO DI AMMORTAMENTO', 'Scrivi un importo nella colonna gialla "Estinzione prevista" nel mese in cui vuoi rimborsare: rate, interessi e durata si ricalcolano', 9);
+  const hP = ['N.', 'Mese', 'Anno', 'Rata', 'Interessi', 'Quota capitale', 'Estinzione prevista', 'Estinzione applicata', 'Debito residuo'];
+  wp.getRow(P0 - 1).values = hP; wp.getRow(P0 - 1).height = 28;
+  hP.forEach((_, i) => { const c = wp.getCell(P0 - 1, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(i === 6 ? 'FF8A6D1A' : SLATE); c.border = border; c.alignment = { horizontal: i >= 3 ? 'right' : 'center', vertical: 'middle', wrapText: true }; });
+  wp.getCell(4, 3).value = 'TOTALE';
+  [['D', 'rata'], ['E', 'int'], ['F', 'cq'], ['H', 'est']].forEach(([col, k]) => { wp.getCell(`${col}4`).value = F(`SUM(${col}${P0}:${col}${PL})`, sumP(k)); wp.getCell(`${col}4`).numFmt = EUR; });
+  for (let c = 1; c <= 9; c++) { const x = wp.getCell(4, c); x.font = font({ bold: true }); x.fill = fill(TOT); x.border = border; }
+  const NR = 'Mutuo!$B$5*12';
+  pianoX.forEach((p, k) => {
+    const R = P0 + k, prev = k === 0 ? 'Mutuo!$B$4' : `I${R - 1}`, rest = `(${NR}-(A${R}-1))`;
+    const rataF = k === 0
+      ? `IF(${prev}<=0.005,0,Mutuo!$B$11)`
+      : `IF(${prev}<=0.005,0,IF(AND(Mutuo!$B$16="rata",H${R - 1}>0,${rest}>0),IF(Mutuo!$B$6=0,${prev}/${rest},-PMT(Mutuo!$B$6/12,${rest},${prev})),D${R - 1}))`;
+    wp.getRow(R).values = [
+      p.i,
+      F(`EDATE(Mutuo!$B$15,A${R}-1)`, p.data),
+      F(`YEAR(B${R})`, p.anno),
+      F(`MIN(${rataF},${prev}*(1+Mutuo!$B$6/12))`, p.rata),
+      F(`IF(${prev}<=0.005,0,${prev}*Mutuo!$B$6/12)`, p.int),
+      F(`IF(${prev}<=0.005,0,MIN(D${R}-E${R},${prev}))`, p.cq),
+      estPerRiga[k] > 0 ? estPerRiga[k] : null,
+      F(`IF(${prev}<=0.005,0,MAX(0,MIN(N(G${R}),${prev}-F${R})))`, p.est),
+      F(`IF(${prev}<=0.005,0,MAX(0,${prev}-F${R}-H${R}))`, p.sal)
+    ];
+    const row = wp.getRow(R);
+    for (let c = 1; c <= 9; c++) { const x = row.getCell(c); x.font = font(); x.border = border; if (c >= 4) x.numFmt = EUR; x.alignment = { horizontal: c <= 3 ? 'center' : 'right' }; }
+    row.getCell(2).numFmt = 'mm/yyyy'; row.getCell(3).numFmt = '0';
+    row.getCell(7).fill = fill(INPUT); row.getCell(7).font = font({ color: { argb: 'FF1F4FBF' } });
+  });
+  wp.addConditionalFormatting({ ref: `A${P0}:I${PL}`, rules: [
+    { type: 'expression', priority: 1, formulae: [`$H${P0}>0`], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: 'FFE3EFE6' } }, font: { bold: true, color: { argb: 'FF2E6B4F' } } } },
+    { type: 'expression', priority: 2, formulae: [`$D${P0}=0`], style: { font: { color: { argb: 'FFBBBBBB' } } } }
+  ] });
+
+  // ═════════ DETRAZIONI: spese per agevolazione, limiti, piano annuale ═════════
+  const dA = calcolaTotPerContenitore();
+  const simTr = trancheDaSimulatoreFiscale();
+  const simRows = simTr ? ((typeof simFiscaleState !== 'undefined' && simFiscaleState) || state.simFiscale || []) : [];
+  const annoUno = simTr ? SIM_FISCALE_ANNO_1 : (parseInt(dA.anno) || 2026);
+  const ie = interessiExtraAttivi();
+  const righeSpesa = CONTENITORI.map(c => {
+    const sr = simRows.find(r => r.id === c.id);
+    if (sr) return { label: c.label, spesa: sr.spesaAllocata || 0, entro: sr.fatturatoEntro2026 || 0, mass: sr.massimale2026 || 0, a1: (sr.aliquota2026 || 0) / 100, a2: (sr.aliquota2027 || 0) / 100 };
+    const sp = dA.totPerContenitore[c.id] || 0;
+    return { label: c.label, spesa: sp, entro: simTr ? 0 : sp, mass: maxSpesaContenitore(c.id), a1: dA.aliq, a2: dA.aliq };
+  });
+  const spesaMob = state.bonusMobili?.spesa || 0;
+  righeSpesa.push({ label: 'Bonus Mobili ed elettrodomestici', spesa: spesaMob, entro: spesaMob, mass: maxSpesaBonusMobili(), a1: ALIQUOTA_BONUS_MOBILI, a2: ALIQUOTA_BONUS_MOBILI, mobili: true });
+  const cumul = simTr ? 'NO' : 'SI';
+  wd.columns = [{ width: 34 }, ...Array.from({ length: 15 }, () => ({ width: 15 }))];
+  titolo(wd, 'DETRAZIONI FISCALI', 'Celle gialle modificabili. Gli interessi del mutuo arrivano dal foglio "Piano mutuo". Ogni detrazione si recupera in 10 rate annuali (rimborso 730 a luglio dell\'anno dopo)', 16);
+  const secD = (rr, txt, span) => { wd.mergeCells(rr, 1, rr, span || 16); const c = wd.getCell(rr, 1); c.value = txt; c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill('FF5B6B82'); c.alignment = { indent: 1 }; };
+  const dl = (rr, lab, val, o = {}) => {
+    const a = wd.getCell(rr, 1), b = wd.getCell(rr, 2);
+    a.value = lab; b.value = val; b.numFmt = o.fmt || EUR;
+    a.font = font({ bold: !!o.bold }); b.font = font({ bold: !!o.bold, color: o.input ? { argb: 'FF1F4FBF' } : undefined });
+    a.alignment = { indent: 1 }; b.alignment = { horizontal: 'right' }; a.border = b.border = border;
+    if (o.input) b.fill = fill(INPUT); if (o.bold) a.fill = b.fill = fill(TOT);
+    if (o.note) { wd.mergeCells(rr, 3, rr, 12); const c = wd.getCell(rr, 3); c.value = o.note; c.font = font({ size: 9, italic: true, color: { argb: 'FF777777' } }); c.alignment = { vertical: 'middle', wrapText: true }; }
+  };
+  const NOLIM = 999999999, FMT_LIM = '[>=999999999]"nessun limite";#,##0.00 "€"';
+  const lim16 = (red, figli) => red <= 75000 ? NOLIM : (red <= 100000 ? 14000 : 8000) * (figli >= 3 ? 1 : figli === 2 ? 0.85 : figli === 1 ? 0.7 : 0.5);
+  secD(4, 'PARAMETRI');
+  dl(5, 'Anno delle spese (1ª tranche)', annoUno, { input: true, fmt: '0', note: 'Le spese pagate entro il 31/12 di quest\'anno danno la 1ª rata nella dichiarazione dell\'anno dopo' });
+  dl(6, 'Reddito intestatario A', dA.redditoA || 0, { input: true });
+  dl(7, 'Reddito intestatario B', dA.redditoB || 0, { input: true });
+  dl(8, 'Figli a carico', dA.figli || 0, { input: true, fmt: '0' });
+  dl(9, 'Quota detrazione intestatario A', 0.5, { input: true, fmt: '0%', note: 'Il resto va all\'intestatario B (di norma 50% se le spese sono pagate a metà)' });
+  dl(10, 'Aliquota di riferimento per il limite art. 16-ter', dA.aliq, { input: true, fmt: '0%' });
+  dl(11, 'Massimale unico tra i due anni? (SI / NO)', cumul, { input: true, fmt: '@', note: 'NO = come il Simulatore dell\'app: la spesa oltre il massimale passa alla 2ª tranche. SI = il massimale vale per tutto l\'intervento (prosecuzione lavori): da verificare col commercialista' });
+  wd.getCell(11, 2).dataValidation = { type: 'list', allowBlank: false, formulae: ['"SI,NO"'] };
+  dl(12, 'Detrazione interessi già nota: anno', ie ? ie.anno : null, { input: true, fmt: '0', note: 'Es. vecchio mutuo + intermediazione: sostituisce il calcolo dal piano per quell\'anno. Lascia vuoto se non serve' });
+  dl(13, 'Detrazione interessi già nota: importo', ie ? ie.importo : null, { input: true });
+  dl(14, 'Imposta IRPEF annua disponibile A+B (facoltativo)', null, { input: true, note: 'Se la compili, la parte di detrazione che la supera viene segnalata come persa (incapienza)' });
+  const limA = lim16(dA.redditoA || 0, dA.figli || 0), limB = lim16(dA.redditoB || 0, dA.figli || 0);
+  const limF = c => `IF(${c}<=75000,${NOLIM},IF(${c}<=100000,14000,8000)*IF($B$8>=3,1,IF($B$8=2,0.85,IF($B$8=1,0.7,0.5))))`;
+  dl(15, 'Limite art. 16-ter A (spesa annua)', F(limF('B6'), limA), { fmt: FMT_LIM, note: 'Oltre 75.000 € di reddito le spese detraibili annue hanno un tetto' });
+  dl(16, 'Limite art. 16-ter B (spesa annua)', F(limF('B7'), limB), { fmt: FMT_LIM });
+
+  const nS = righeSpesa.length, S0 = 20, SL = S0 + nS - 1, ST = SL + 1;
+  secD(18, 'SPESE E DETRAZIONE SPETTANTE');
+  const hS = ['Agevolazione', 'Spesa totale (IVA incl.)', 'di cui pagata entro il 31/12 anno 1', 'Massimale', 'Aliquota anno 1', 'Aliquota anno 2', 'Ammessa anno 1', 'Ammessa anno 2', 'Detrazione anno 1', 'Detrazione anno 2', 'DETRAZIONE TOTALE', 'Spesa non detraibile'];
+  wd.getRow(19).values = hS; wd.getRow(19).height = 40;
+  hS.forEach((_, i) => { const c = wd.getCell(19, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(SLATE); c.border = border; c.alignment = { horizontal: i ? 'right' : 'left', vertical: 'middle', wrapText: true }; });
+  const detX = righeSpesa.map(r => {
+    const g = Math.min(r.entro, r.mass);
+    const hh = r.mobili ? 0 : (cumul === 'SI' ? Math.max(0, Math.min(r.spesa, r.mass) - g) : Math.max(0, r.spesa - g));
+    return { g, h: hh, d1: g * r.a1, d2: hh * r.a2 };
+  });
+  righeSpesa.forEach((r, k) => {
+    const R = S0 + k, x = detX[k];
+    wd.getRow(R).values = [
+      r.label, r.spesa, r.entro, r.mass, r.a1, r.mobili ? null : r.a2,
+      F(`MIN(C${R},D${R})`, x.g),
+      r.mobili ? F('0', 0) : F(`IF($B$11="SI",MAX(0,MIN(B${R},D${R})-G${R}),MAX(0,B${R}-G${R}))`, x.h),
+      F(`G${R}*E${R}`, x.d1), F(`H${R}*N(F${R})`, x.d2), F(`I${R}+J${R}`, x.d1 + x.d2),
+      F(`MAX(0,B${R}-G${R}-H${R})`, Math.max(0, r.spesa - x.g - x.h))
+    ];
+    for (let c = 1; c <= 12; c++) { const cc = wd.getCell(R, c); cc.font = font({ bold: c === 11 }); cc.border = border; cc.numFmt = c === 5 || c === 6 ? '0%' : EUR; if (k % 2) cc.fill = fill(ZEBRA); cc.alignment = { horizontal: c === 1 ? 'left' : 'right', indent: c === 1 ? 1 : 0 }; }
+    [2, 3, 4, 5].concat(r.mobili ? [] : [6]).forEach(c => { const cc = wd.getCell(R, c); cc.fill = fill(INPUT); cc.font = font({ color: { argb: 'FF1F4FBF' } }); });
+  });
+  wd.getCell(ST, 1).value = 'TOTALE';
+  const totD = k => detX.reduce((s, x) => s + x[k], 0);
+  const vS = { B: righeSpesa.reduce((s, r) => s + r.spesa, 0), C: righeSpesa.reduce((s, r) => s + r.entro, 0), G: totD('g'), H: totD('h'), I: totD('d1'), J: totD('d2'), K: totD('d1') + totD('d2'), L: righeSpesa.reduce((s, r, k) => s + Math.max(0, r.spesa - detX[k].g - detX[k].h), 0) };
+  Object.entries(vS).forEach(([col, v]) => { wd.getCell(`${col}${ST}`).value = F(`SUM(${col}${S0}:${col}${SL})`, v); });
+  for (let c = 1; c <= 12; c++) { const cc = wd.getCell(ST, c); cc.font = font({ bold: true }); cc.fill = fill(TOT); cc.border = { ...border, top: { style: 'medium', color: { argb: SLATE } } }; if (c > 1) cc.numFmt = EUR; cc.alignment = { horizontal: c === 1 ? 'left' : 'right', indent: c === 1 ? 1 : 0 }; }
+
+  // Piano annuale (11 anni: le spese della 2ª tranche finiscono un anno dopo)
+  const A0 = ST + 4, AN = 11, AL = A0 + AN - 1, AT = AL + 1;
+  secD(ST + 2, 'PIANO ANNUALE DEI RECUPERI');
+  const hA = ['Anno dei redditi', 'Rimborso (730)', 'Quota lavori + mobili', 'di cui A', 'di cui B', 'Spettante A (limite 16-ter)', 'Spettante B (limite 16-ter)', 'Persa per limite 16-ter', 'Interessi mutuo pagati', 'Detrazione interessi', 'Detrazioni pregresse', 'TOTALE DETRAZIONI', 'Persa per incapienza', 'RECUPERO NETTO', 'Cumulato'];
+  wd.getRow(A0 - 1).values = hA; wd.getRow(A0 - 1).height = 40;
+  hA.forEach((_, i) => { const c = wd.getCell(A0 - 1, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(i === 10 ? 'FF8A6D1A' : SLATE); c.border = border; c.alignment = { horizontal: i ? 'right' : 'left', vertical: 'middle', wrapText: true }; });
+  const D1 = totD('d1') /* include mobili */, D2 = totD('d2');
+  const intAnnoX = a => pianoX.filter(r => r.anno === a).reduce((s, r) => s + r.int, 0);
+  const pregrX = a => (state.detrPregresse || []).reduce((s, d) => s + (((a + 1) >= d.annoInizio && (a + 1) < d.annoInizio + d.rateResidue) ? (d.rataAnnua || 0) : 0), 0);
+  let cumX = 0;
+  const pianoD = [];
+  for (let k = 0; k < AN; k++) {
+    const R = A0 + k, a = annoUno + k;
+    const q = (a >= annoUno && a <= annoUno + 9 ? D1 / 10 : 0) + (a >= annoUno + 1 && a <= annoUno + 10 ? D2 / 10 : 0);
+    const qa = q * 0.5, qb = q - qa;
+    const fa = Math.min(qa, limA * dA.aliq), fb = Math.min(qb, limB * dA.aliq);
+    const ia = intAnnoX(a), di = (ie && a === ie.anno) ? ie.importo : 0.19 * Math.min(ia, 4000);
+    const pr = pregrX(a), tot = fa + fb + di + pr;
+    cumX += tot;
+    pianoD.push({ a, q, fa, fb, di, pr, tot });
+    wd.getRow(R).values = [
+      k === 0 ? F('$B$5', a) : F(`A${R - 1}+1`, a),
+      F(`"luglio "&(A${R}+1)`, `luglio ${a + 1}`),
+      F(`IF(AND(A${R}>=$B$5,A${R}<=$B$5+9),$I$${ST}/10,0)+IF(AND(A${R}>=$B$5+1,A${R}<=$B$5+10),$J$${ST}/10,0)`, q),
+      F(`C${R}*$B$9`, qa), F(`C${R}-D${R}`, qb),
+      F(`MIN(D${R},$B$15*$B$10)`, fa), F(`MIN(E${R},$B$16*$B$10)`, fb),
+      F(`C${R}-F${R}-G${R}`, q - fa - fb),
+      F(`SUMIFS(${rng('E')},${rng('C')},A${R})`, ia),
+      F(`IF(AND(N($B$13)>0,A${R}=$B$12),$B$13,0.19*MIN(I${R},4000))`, di),
+      pr || null,
+      F(`F${R}+G${R}+J${R}+N(K${R})`, tot),
+      F(`IF(N($B$14)>0,MAX(0,L${R}-$B$14),0)`, 0),
+      F(`L${R}-M${R}`, tot),
+      k === 0 ? F(`N${R}`, cumX) : F(`O${R - 1}+N${R}`, cumX)
+    ];
+    for (let c = 1; c <= 15; c++) { const cc = wd.getCell(R, c); cc.font = font({ bold: c === 12 || c === 14 }); cc.border = border; cc.numFmt = c === 1 ? '0' : c === 2 ? '@' : EUR; if (k % 2) cc.fill = fill(ZEBRA); cc.alignment = { horizontal: c <= 2 ? 'left' : 'right', indent: c === 1 ? 1 : 0 }; }
+    wd.getCell(R, 11).fill = fill(INPUT); wd.getCell(R, 11).font = font({ color: { argb: 'FF1F4FBF' } });
+  }
+  wd.getCell(AT, 1).value = 'TOTALE';
+  const sumD = k => pianoD.reduce((s, r) => s + r[k], 0);
+  const vA = { C: sumD('q'), D: sumD('q') / 2, E: sumD('q') / 2, F: sumD('fa'), G: sumD('fb'), H: sumD('q') - sumD('fa') - sumD('fb'), I: pianoD.reduce((s, r) => s + intAnnoX(r.a), 0), J: sumD('di'), K: sumD('pr'), L: sumD('tot'), M: 0, N: sumD('tot') };
+  Object.entries(vA).forEach(([col, v]) => { wd.getCell(`${col}${AT}`).value = F(`SUM(${col}${A0}:${col}${AL})`, v); });
+  for (let c = 1; c <= 15; c++) { const cc = wd.getCell(AT, c); cc.font = font({ bold: true }); cc.fill = fill(TOT); cc.border = { ...border, top: { style: 'medium', color: { argb: SLATE } } }; if (c > 2) cc.numFmt = EUR; cc.alignment = { horizontal: c <= 2 ? 'left' : 'right', indent: c === 1 ? 1 : 0 }; }
+  wd.mergeCells(AT + 2, 1, AT + 2, 16);
+  const nota = wd.getCell(AT + 2, 1);
+  nota.value = 'Note: il limite art. 16-ter (redditi oltre 75.000 €) è applicato come nell\'app, alle sole quote di lavori e mobili. La detrazione interessi (19% fino a 4.000 € di interessi l\'anno) è calcolata sul mutuo nel suo complesso. Valori indicativi: da confermare con il commercialista.';
+  nota.font = font({ size: 9, italic: true, color: { argb: 'FF777777' } }); nota.alignment = { wrapText: true, vertical: 'top' }; wd.getRow(AT + 2).height = 30;
+  const DETR = { ST, AT, totLavori: totD('d1') + totD('d2'), spettante: sumD('fa') + sumD('fb'), interessi: sumD('di'), totale: sumD('tot') };
+  if (window.__testExcel) window.__verificaExcel = { pianoX, pianoD, DETR };
 
   // ───────── Liquidità ─────────
   const wl = wb.addWorksheet('Liquidita', { views: [{ showGridLines: false, state: 'frozen', ySplit: 6 }] });
@@ -5955,24 +6168,27 @@ async function _buildExcelDashboard() {
     for (let c = 1; c <= 4; c++) { const x = we.getCell(rr, c); x.font = font({ color: c < 4 ? { argb: 'FF1F4FBF' } : undefined }); x.border = border; if (c < 4) x.fill = fill(INPUT); if (c > 1) x.numFmt = EUR; }
   });
 
+  // ───────── Simulazione: costo reale nel tempo (dopo i recuperi fiscali) ─────────
+  r++;
+  sec(r++, 'COSTO REALE NEL TEMPO (mutuo e recuperi fiscali)');
+  const intMutTot = sumP('int');
+  R.intMut = r; line(r++, 'Interessi mutuo complessivi (con estinzioni)', F('Mutuo!B20', intMutTot), { note: 'Dal foglio Mutuo: cambiano se modifichi le estinzioni nel foglio Piano mutuo' });
+  R.detL = r; line(r++, 'Recupero detrazioni lavori + mobili', F(`Detrazioni!F${DETR.AT}+Detrazioni!G${DETR.AT}`, DETR.spettante), { note: 'Somma delle rate annuali spettanti (al netto del limite art. 16-ter)' });
+  R.detI = r; line(r++, 'Recupero detrazione interessi', F(`Detrazioni!J${DETR.AT}`, DETR.interessi), { note: 'Anni coperti dal piano del foglio Detrazioni' });
+  R.costoNetto = r; line(r++, 'COSTO NETTO DEL PROGETTO', F(`B${R.totU}+B${R.intMut}-B${R.detL}-B${R.detI}`, fabAcq + t.totFinale + costoExtra + intMutTot - DETR.spettante - DETR.interessi), { bold: true, big: true, note: 'Uscite totali + interessi del mutuo − detrazioni recuperate (detrazioni pregresse escluse)' });
+
   const buf = await wb.xlsx.writeBuffer();
   const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `simulazione-dashboard-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  a.download = `mattone-valutazioni-${new Date().toISOString().slice(0, 10)}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 function esportaComputoExcel() {
   if (!state.voci?.length) { alert('Nessuna voce da esportare.'); return; }
-  if (!window.ExcelJS) {
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    s.onload = () => _buildExcelComputo();
-    s.onerror = () => alert('Impossibile caricare la libreria Excel. Verifica la connessione.');
-    document.head.appendChild(s);
-  } else _buildExcelComputo();
+  conExcelJS(_buildExcelComputo);
 }
 
 async function _buildExcelComputo() {
@@ -8581,8 +8797,8 @@ function calcolaPianoAnnualeDetrazioni(totali, aliq, redditoA, redditoB, figli, 
     const detAnnuaRiga = haTranche ? quoteCont.reduce((s, q) => s + q, 0) + quotaMobiliRiga : detAnnua;
     const detAnnuaA = detAnnuaRiga / 2;
     const detAnnuaB = detAnnuaRiga / 2;
-    const detEffA = spesaMaxA === Infinity ? detAnnuaA : Math.min(detAnnuaA, spesaMaxA * aliq / 2);
-    const detEffB = spesaMaxB === Infinity ? detAnnuaB : Math.min(detAnnuaB, spesaMaxB * aliq / 2);
+    const detEffA = spesaMaxA === Infinity ? detAnnuaA : Math.min(detAnnuaA, spesaMaxA * aliq) /* limite art.16-ter: spesa annua max per intestatario × aliquota */;
+    const detEffB = spesaMaxB === Infinity ? detAnnuaB : Math.min(detAnnuaB, spesaMaxB * aliq);
     const detEffTot = detEffA + detEffB;
     const taglio = detAnnuaRiga - detEffTot;
     const intAnno = detIntAnno(annoR);
@@ -9139,8 +9355,8 @@ function esportaChecklist() {
   const a = document.createElement('a');
   a.href = url;
   a.download = `checklist-agevolazioni-${oggi.replace(/\//g,'-')}.html`;
-  a.click();
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // revocare subito può annullare il download (Safari/iPhone)
 }
 
 // ══════════════════════════════════════════
@@ -9742,148 +9958,6 @@ function renderPianoAmmortamento() {
 // ══════════════════════════════════════════
 //  MUTUO — EXPORT CSV
 // ══════════════════════════════════════════
-function esportaPianoMutuoExcel() {
-  if (!window.ExcelJS) {
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    script.onload = () => _buildExcelPianoMutuo();
-    script.onerror = () => alert('Impossibile caricare la libreria Excel. Verifica la connessione.');
-    document.head.appendChild(script);
-  } else {
-    _buildExcelPianoMutuo();
-  }
-}
-
-async function _buildExcelPianoMutuo() {
-  const piano = (mutState.estinzioni?.length && mutState.pianoEff?.length) ? mutState.pianoEff : mutState.piano;
-  if (!piano.length || !mutState.params) { alert('Calcola prima il piano di ammortamento.'); return; }
-  const p = mutState.params;
-  const hasEst = (mutState.estinzioni || []).length > 0;
-  const tipoEst = p.tipoEst === 'rata' ? 'Riduzione rata' : 'Riduzione durata';
-
-  const FONT = 'Calibri';
-  const COL = {
-    slate: 'FF44546A', slateLight: 'FFE9EDF4', zebra: 'FFF6F7F9',
-    totalFill: 'FFDCE4F0', estFill: 'FFE3EFE6', estText: 'FF2E6B4F',
-    darkTx: 'FF2B3A55', grayTx: 'FF7A7A7A', border: 'FFD5DAE2'
-  };
-  const EUR = '#,##0.00 "€"';
-  const thin = { style: 'thin', color: { argb: COL.border } };
-  const B = { top: thin, bottom: thin, left: thin, right: thin };
-  const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
-
-  const wb = new ExcelJS.Workbook();
-  wb.creator = 'Casa — Gestione Ristrutturazione';
-
-  function addTitolo(ws, text, span) {
-    const r = ws.addRow([text]);
-    r.font = { name: FONT, size: 15, bold: true, color: { argb: COL.darkTx } };
-    r.height = 24;
-    ws.mergeCells(r.number, 1, r.number, span);
-    return r;
-  }
-  function addSub(ws, text, span) {
-    const r = ws.addRow([text]);
-    r.font = { name: FONT, size: 9, italic: true, color: { argb: COL.grayTx } };
-    ws.mergeCells(r.number, 1, r.number, span);
-    return r;
-  }
-  function addSezione(ws, text, span) {
-    ws.addRow([]);
-    const r = ws.addRow([text]);
-    r.font = { name: FONT, size: 11, bold: true, color: { argb: COL.darkTx } };
-    for (let i = 1; i <= span; i++) r.getCell(i).fill = fill(COL.slateLight);
-    r.height = 20;
-    ws.mergeCells(r.number, 1, r.number, span);
-    return r;
-  }
-  function addHeader(ws, arr) {
-    const r = ws.addRow(arr);
-    r.eachCell(c => {
-      c.font = { name: FONT, size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
-      c.fill = fill(COL.slate);
-      c.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
-      c.border = B;
-    });
-    r.height = 24;
-    return r;
-  }
-  function addData(ws, arr, opts) {
-    opts = opts || {};
-    const r = ws.addRow(arr);
-    r.eachCell({ includeEmpty: true }, (c, colN) => {
-      c.font = { name: FONT, size: 10, bold: !!opts.bold, color: { argb: opts.color || 'FF000000' } };
-      c.border = B;
-      if (opts.zebra) c.fill = fill(COL.zebra);
-      if (opts.est) c.fill = fill(COL.estFill);
-      if (opts.totale) { c.fill = fill(COL.totalFill); c.font = { name: FONT, size: 10, bold: true, color: { argb: COL.darkTx } }; }
-      if (opts.eur && opts.eur.includes(colN)) c.numFmt = EUR;
-      c.alignment = { vertical: 'middle', horizontal: colN === 1 || colN === 2 ? 'center' : 'right' };
-    });
-    return r;
-  }
-
-  const oggi = new Date().toLocaleDateString('it-IT');
-  const totInteressi = piano.reduce((s, r) => s + r.interessi, 0);
-  const totCapitale = piano.reduce((s, r) => s + r.capitale, 0);
-  const totEstinzioni = piano.reduce((s, r) => s + r.estinzione, 0);
-  const durataEffAnni = Math.floor(piano.length / 12);
-  const durataEffMesi = piano.length % 12;
-
-  // ═══ FOGLIO 1 — RIEPILOGO ═══
-  const ws1 = wb.addWorksheet('Riepilogo', { views: [{ showGridLines: false }] });
-  ws1.columns = [{ width: 38 }, { width: 20 }];
-  addTitolo(ws1, 'Piano di ammortamento mutuo', 2);
-  addSub(ws1, `Generato il ${oggi}${hasEst ? ' — con estinzioni anticipate (' + tipoEst + ')' : ' — piano base senza estinzioni'}`, 2);
-
-  addSezione(ws1, 'Condizioni contrattuali', 2);
-  addData(ws1, ['Capitale erogato (lordo)', p.capitale], { eur: [2] });
-  addData(ws1, ['Tasso fisso annuo', (p.tasso/100)], { zebra: true });
-  ws1.lastRow.getCell(2).numFmt = '0.00%';
-  addData(ws1, ['Durata contrattuale', p.durata + ' anni']);
-  addData(ws1, ['Imposta sostitutiva', p.imposta], { zebra: true, eur: [2] });
-  addData(ws1, ['Costo istruttoria', p.istruttoria || 0], { eur: [2] });
-  addData(ws1, ['Netto erogato', p.nettoErogato], { zebra: true, eur: [2], bold: true });
-  addData(ws1, ['Rata mensile iniziale', p.rata], { eur: [2] });
-  addData(ws1, ['Data prima rata', p.dataInizio]);
-
-  addSezione(ws1, 'Esito del piano' + (hasEst ? ' (con estinzioni)' : ''), 2);
-  addData(ws1, ['Numero rate totali', piano.length]);
-  addData(ws1, ['Durata effettiva', `${durataEffAnni}a ${durataEffMesi}m`], { zebra: true });
-  addData(ws1, ['Totale capitale rimborsato', totCapitale], { eur: [2] });
-  addData(ws1, ['Totale interessi pagati', totInteressi], { zebra: true, eur: [2] });
-  if (hasEst) addData(ws1, ['Totale estinzioni anticipate', totEstinzioni], { eur: [2] });
-  addData(ws1, ['Costo totale mutuo (capitale + interessi + oneri)', p.capitale + totInteressi + (p.istruttoria||0) + (p.imposta||0)], { totale: true, eur: [2] });
-
-  // ═══ FOGLIO 2 — PIANO DETTAGLIO ═══
-  const ws2 = wb.addWorksheet('Piano dettaglio', { views: [{ showGridLines: false, state: 'frozen', ySplit: 4 }] });
-  ws2.columns = [{ width: 8 }, { width: 12 }, { width: 14 }, { width: 14 }, { width: 14 }, { width: 15 }, { width: 16 } ];
-  addTitolo(ws2, 'Piano di ammortamento — dettaglio rata per rata', 7);
-  addSub(ws2, hasEst
-    ? `Piano con estinzioni anticipate applicate (modalità: ${tipoEst}). Le righe evidenziate in verde indicano un mese con estinzione.`
-    : 'Piano base senza estinzioni anticipate.', 7);
-  ws2.addRow([]);
-  addHeader(ws2, ['N°', 'Data', 'Rata', 'Interessi', 'Capitale', 'Estinzione', 'Saldo residuo']);
-  let cumInt = 0, cumCap = 0;
-  piano.forEach((r, i) => {
-    cumInt += r.interessi; cumCap += r.capitale;
-    const isEst = r.estinzione > 0;
-    addData(ws2, [r.numero, r.data, r.rata, r.interessi, r.capitale, r.estinzione || null, r.saldo],
-      { zebra: !isEst && i % 2 === 1, est: isEst, eur: [3,4,5,6,7] });
-  });
-  addData(ws2, ['', 'TOTALE', null, totInteressi, totCapitale, totEstinzioni || null, null], { totale: true, eur: [4,5,6] });
-
-  // ── Download ──
-  const buf = await wb.xlsx.writeBuffer();
-  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `piano-mutuo-${new Date().toISOString().slice(0,10)}.xlsx`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 // ══════════════════════════════════════════
 //  MUTUO — CARICA DA STATE
 // ══════════════════════════════════════════
@@ -10117,7 +10191,7 @@ async function ripristinaSnapshotBackup(snapshotId) {
 
 function esportaDati() {
   const payload = {
-    _app: 'Casa Nostra',
+    _app: 'Mattone',
     _versione: '1.0',
     _esportato: new Date().toISOString(),
     ...state
@@ -10127,9 +10201,9 @@ function esportaDati() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `casa-nostra-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  a.download = `mattone-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // revocare subito può annullare il download (Safari/iPhone)
   mostraBackupStatus('✓ Backup esportato correttamente', 'success');
   aggiornaDimensioneDati();
 }
@@ -10144,8 +10218,8 @@ function importaDati(input) {
   reader.onload = async function(e) {
     try {
       const parsed = JSON.parse(e.target.result);
-      if (!parsed._app || parsed._app !== 'Casa Nostra') {
-        throw new Error('File non valido — non è un backup di Casa Nostra.');
+      if (!parsed._app || !['Mattone', 'Casa Nostra'].includes(parsed._app)) { // 'Casa Nostra' = backup del vecchio nome
+        throw new Error('File non valido — non è un backup di Mattone.');
       }
       await creaSnapshotBackup('pre-import'); // rete di sicurezza prima di sovrascrivere
       // Rimuove i metadati e ripristina lo state
@@ -12063,15 +12137,7 @@ function calcolaSimulatore() {
 //  SIMULATORE — EXPORT CSV
 // ══════════════════════════════════════════
 function esportaSimulatoreExcel() {
-  if (!window.ExcelJS) {
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    script.onload = () => _buildExcelSimulatore();
-    script.onerror = () => alert('Impossibile caricare la libreria Excel. Verifica la connessione.');
-    document.head.appendChild(script);
-  } else {
-    _buildExcelSimulatore();
-  }
+  conExcelJS(_buildExcelSimulatore);
 }
 
 async function _buildExcelSimulatore() {
@@ -12097,7 +12163,7 @@ async function _buildExcelSimulatore() {
   const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Casa — Gestione Ristrutturazione';
+  wb.creator = 'Mattone';
 
   function addTitolo(ws, text, span) {
     const r = ws.addRow([text]);
@@ -12354,8 +12420,8 @@ async function _buildExcelSimulatore() {
   const a = document.createElement('a');
   a.href = url;
   a.download = `simulatore-mutuo-${new Date().toISOString().slice(0,10)}.xlsx`;
-  a.click();
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // revocare subito può annullare il download (Safari/iPhone)
 }
 
 // ══════════════════════════════════════════
@@ -12549,15 +12615,7 @@ function caricaSimulatore() {
 // ══════════════════════════════════════════
 function esportaExcelCommercialista() {
   if (!state.voci?.length) { alert('Carica prima il computo metrico.'); return; }
-  if (!window.ExcelJS) {
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    script.onload = () => _buildExcelCommercialista();
-    script.onerror = () => alert('Impossibile caricare la libreria Excel. Verifica la connessione.');
-    document.head.appendChild(script);
-  } else {
-    _buildExcelCommercialista();
-  }
+  conExcelJS(_buildExcelCommercialista);
 }
 
 async function _buildExcelCommercialista() {
@@ -12705,7 +12763,7 @@ async function _buildExcelCommercialista() {
   const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Casa — Gestione Ristrutturazione';
+  wb.creator = 'Mattone';
 
   function addTitolo(ws, text, span) {
     const r = ws.addRow([text]);
@@ -13078,22 +13136,14 @@ async function _buildExcelCommercialista() {
   const a = document.createElement('a');
   a.href = url;
   a.download = `agevolazioni-commercialista-${new Date().toISOString().slice(0,10)}.xlsx`;
-  a.click();
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // revocare subito può annullare il download (Safari/iPhone)
 }
 
 function esportaFattureExcel() {
   const nCaparre = (state.acquisto?.caparre || []).length;
   if (!state.fatture?.length && !nCaparre) { alert('Nessuna fattura o caparra registrata.'); return; }
-  if (!window.ExcelJS) {
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-    script.onload = () => _scaricaExcelFatture();
-    script.onerror = () => alert('Impossibile caricare la libreria Excel. Verifica la connessione.');
-    document.head.appendChild(script);
-  } else {
-    _scaricaExcelFatture();
-  }
+  conExcelJS(_scaricaExcelFatture);
 }
 
 async function _scaricaExcelFatture() {
@@ -13103,8 +13153,8 @@ async function _scaricaExcelFatture() {
   const a = document.createElement('a');
   a.href = url;
   a.download = `fatture-pagamenti-${new Date().toISOString().slice(0,10)}.xlsx`;
-  a.click();
-  URL.revokeObjectURL(url);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); // revocare subito può annullare il download (Safari/iPhone)
 }
 
 // Costruisce il workbook "fatture e pagamenti" (stesso contenuto del bottone "Esporta Excel")
@@ -13134,7 +13184,7 @@ async function _costruisciWorkbookFatture() {
   const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Casa — Gestione Ristrutturazione';
+  wb.creator = 'Mattone';
 
   function addTitolo(ws, text, span) {
     const r = ws.addRow([text]);
@@ -13538,7 +13588,7 @@ async function _costruisciWorkbookIndiceDocumenti() {
   const fill = (argb) => ({ type: 'pattern', pattern: 'solid', fgColor: { argb } });
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Casa — Gestione Ristrutturazione';
+  wb.creator = 'Mattone';
 
   function addTitolo(ws, text, span) {
     const r = ws.addRow([text]);
@@ -13650,15 +13700,7 @@ async function confermaScaricaZipDocumenti() {
 
   try {
     setStatoBtn('Preparazione…');
-    if (!window.ExcelJS) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-        script.onload = resolve;
-        script.onerror = () => reject(new Error('Impossibile caricare la libreria Excel.'));
-        document.head.appendChild(script);
-      });
-    }
+    await caricaExcelJS();
     await caricaJSZip();
     const zip = new window.JSZip();
 
@@ -13727,15 +13769,7 @@ async function confermaScaricaZipTutteFatture() {
 
   try {
     setStatoBtn('Preparazione…');
-    if (!window.ExcelJS) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
-        script.onload = resolve;
-        script.onerror = () => reject(new Error('Impossibile caricare la libreria Excel.'));
-        document.head.appendChild(script);
-      });
-    }
+    await caricaExcelJS();
     await caricaJSZip();
     const zip = new window.JSZip();
 
@@ -15519,7 +15553,7 @@ function icsData(iso) { return iso.replace(/-/g, ''); }
 function icsGiornoDopo(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
 function creaIcs(eventi) {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-  const righe = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Casa Nostra//Scadenze//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  const righe = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mattone//Scadenze//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
   eventi.forEach(ev => {
     righe.push('BEGIN:VEVENT', 'UID:' + ev.uid + '@casa-nostra', 'DTSTAMP:' + stamp,
       'DTSTART;VALUE=DATE:' + icsData(ev.data), 'DTEND;VALUE=DATE:' + icsGiornoDopo(ev.data),
@@ -15547,7 +15581,7 @@ async function scaricaIcs(eventi, nomeFile) {
 }
 function eventoDaDocumento(d) {
   return { uid: 'doc-' + d.id, data: d.scadenza, titolo: '⏰ Scadenza: ' + (d.nome || 'documento'),
-    descrizione: [d.numero ? 'N. ' + d.numero : '', d.note || '', 'Da Casa Nostra — Documenti'].filter(Boolean).join('\n') };
+    descrizione: [d.numero ? 'N. ' + d.numero : '', d.note || '', 'Da Mattone — Documenti'].filter(Boolean).join('\n') };
 }
 function scadenzaInCalendario(id) {
   const d = (state.documenti || []).find(x => x.id === id);
@@ -15558,7 +15592,7 @@ function scadenzaModaleInCalendario() {
   const data = document.getElementById('doc-scadenza').value;
   const nome = document.getElementById('doc-nome').value.trim() || 'documento';
   if (!data) { mostraToast('Imposta prima la data di scadenza.', { tipo: 'avviso' }); return; }
-  scaricaIcs([{ uid: 'doc-' + (editingDocumentoId || uid()), data, titolo: '⏰ Scadenza: ' + nome, descrizione: 'Da Casa Nostra — Documenti' }], 'scadenza.ics');
+  scaricaIcs([{ uid: 'doc-' + (editingDocumentoId || uid()), data, titolo: '⏰ Scadenza: ' + nome, descrizione: 'Da Mattone — Documenti' }], 'scadenza.ics');
 }
 function tutteLeScadenzeInCalendario() {
   const oggi = new Date().toISOString().slice(0, 10);
