@@ -5827,7 +5827,7 @@ async function _buildExcelDashboard() {
   line(r++, 'Lavori (IVA incl.)', F(`B${R.totLav}`, t.totLavori));
   line(r++, 'Onorari tecnico', F(`B${R.totOn}`, t.totOnorari));
   R.extra = r; line(r++, 'Altre spese (extra)', F(`Extra!D4`, costoExtra), { note: 'Dal foglio Extra' });
-  R.totU = r; line(r++, 'TOTALE USCITE', F(`SUM(B${u0}:B${r - 1})`, fabAcq + t.totFinale + costoExtra), { bold: true });
+  R.totU = r; line(r++, 'TOTALE USCITE', F(`SUM(B${u0}:B${R.extra})`, fabAcq + t.totFinale + costoExtra), { bold: true });
   r++;
   sec(r++, 'ENTRATE E RECUPERI');
   R.mut = r; line(r++, 'Mutuo netto erogato', F(`Mutuo!B10`, nettoMut), { note: 'Dal foglio Mutuo' });
@@ -12220,6 +12220,8 @@ async function _buildExcelSimulatore() {
   // ═══ FOGLI "PIANO NN ANNI" — costruiti per primi per conoscere i numeri di riga da referenziare dal foglio Parametri ═══
   const pianoRefs = {};
   const durate = [20, 25, 30];
+  // Righe del foglio "Parametri" (creato dopo, ma con struttura fissa): i piani le leggono da lì
+  const P_ROW = { cap: 5, tasso: 6, est: 7, anni: 8, mese: 9 };
 
   durate.forEach(durataAnni => {
     const p = simState.piani[durataAnni];
@@ -12228,18 +12230,18 @@ async function _buildExcelSimulatore() {
     ws.columns = [{ width: 9 }, { width: 13 }, { width: 13 }, { width: 13 }, { width: 13 }, { width: 13 }, { width: 14 }];
 
     addTitolo(ws, `Piano di ammortamento — ${durataAnni} anni`, 7);
-    addSub(ws, `Capitale € ${capitale.toLocaleString('it-IT')} · Tasso ${tasso}% · Estinzione € ${estinzione.toLocaleString('it-IT')}/anno per ${anniEst} anni, a partire dal mese ${meseEst} · Modalità: riduzione rata`, 7);
+    addSub(ws, `Capitale, tasso ed estinzioni arrivano dal foglio "Parametri": cambiali lì e questo piano si ricalcola · Modalità: riduzione rata`, 7);
 
     // ── Parametri di questo scenario (riferimenti + calcoli propri) ──
     addSezione(ws, 'Parametri di questo scenario', 7);
     const rDurata = addData(ws, ['Durata (anni)', durataAnni], {});
     const rNRate = addData(ws, ['Numero rate (mesi)', F(`B${rDurata.number}*12`, nRate)], { zebra: true });
-    const rCap = addData(ws, ['Capitale (€)', capitale], { eur: [2] });
-    const rTassoA = addData(ws, ['Tasso annuo', tasso/100], { zebra: true, pct: [2] });
+    const rCap = addData(ws, ['Capitale (€)', F(`Parametri!$B$${P_ROW.cap}`, capitale)], { eur: [2] });
+    const rTassoA = addData(ws, ['Tasso annuo', F(`Parametri!$B$${P_ROW.tasso}`, tasso/100)], { zebra: true, pct: [2] });
     const rTassoM = addData(ws, ['Tasso mensile', F(`B${rTassoA.number}/12`, tasso/100/12)], { pct: [2] });
-    const rEst = addData(ws, ['Estinzione annua (€)', estinzione], { zebra: true, eur: [2] });
-    const rAnniEst = addData(ws, ['Per quanti anni', anniEst], {});
-    const rMeseEst = addData(ws, ['Mese prima estinzione', meseEst], { zebra: true });
+    const rEst = addData(ws, ['Estinzione annua (€)', F(`Parametri!$B$${P_ROW.est}`, estinzione)], { zebra: true, eur: [2] });
+    const rAnniEst = addData(ws, ['Per quanti anni', F(`Parametri!$B$${P_ROW.anni}`, anniEst)], {});
+    const rMeseEst = addData(ws, ['Mese prima estinzione', F(`Parametri!$B$${P_ROW.mese}`, meseEst)], { zebra: true });
     const rRataBase = addData(ws, ['Rata base (PMT)', F(`-PMT(B${rTassoM.number},B${rNRate.number},B${rCap.number})`, p.rataBase)], { bold: true, eur: [2] });
 
     // ── Dettaglio mensile completo (formule concatenate riga su riga) ──
@@ -12339,7 +12341,7 @@ async function _buildExcelSimulatore() {
       ], { zebra: anno % 2 === 0, eur: [2,3,4,5,6] });
     }
 
-    pianoRefs[durataAnni] = { rCap, rTassoA, rEst, rAnniEst, rMeseEst, rRataBase, rDurataEff, rIntTot, rAnnoFirst, firstM };
+    pianoRefs[durataAnni] = { rCap, rTassoA, rEst, rAnniEst, rMeseEst, rRataBase, rDurataEff, rIntTot, rAnnoFirst, firstM, lastM };
   });
 
   // ═══ FOGLIO "PARAMETRI" — creato per primo (tab iniziale) ma popolato ora che conosciamo i riferimenti ═══
@@ -12355,7 +12357,11 @@ async function _buildExcelSimulatore() {
   const pEst = addData(wsP, ['Estinzione anticipata annua (€)', estinzione], { eur: [2] });
   const pAnniEst = addData(wsP, ['Per quanti anni', anniEst], { zebra: true });
   const pMeseEst = addData(wsP, ['Mese prima estinzione', meseEst], {});
-  addSub(wsP, 'Questi valori sono ripetuti (non collegati) in ogni foglio "Piano NN anni" — modificali lì se vuoi cambiare lo scenario, poi aggiorna qui per coerenza.', 6);
+  if (pCap.number !== P_ROW.cap || pTasso.number !== P_ROW.tasso || pEst.number !== P_ROW.est || pAnniEst.number !== P_ROW.anni || pMeseEst.number !== P_ROW.mese) {
+    throw new Error('Struttura del foglio Parametri cambiata: aggiornare P_ROW');
+  }
+  [pCap, pTasso, pEst, pAnniEst, pMeseEst].forEach(r => { const c = r.getCell(2); c.fill = fill('FFFFF8DC'); c.font = { name: FONT, size: 10, color: { argb: 'FF1F4FBF' } }; });
+  addSub(wsP, 'Celle gialle modificabili: i tre fogli "Piano NN anni", il confronto qui sotto e la surroga si ricalcolano da soli.', 6);
 
   addSezione(wsP, 'Confronto sintetico', 6);
   addHeader(wsP, ['Durata (anni)', 'Rata iniziale', 'Rata dopo 10 anni', 'Debito residuo anno 10', 'Durata effettiva (mesi)', 'Interessi totali']);
@@ -12387,7 +12393,6 @@ async function _buildExcelSimulatore() {
     const nuovaRata = rigaSurroga.saldo * rNuovo * Math.pow(1+rNuovo, nRateNuovo) / (Math.pow(1+rNuovo, nRateNuovo) - 1);
 
     const ref30 = pianoRefs[30];
-    const rigaAnnoSurroga = ref30.rAnnoFirst + annoSurroga;
     const wsS = wb.addWorksheet('Surroga', { views: [{ showGridLines: false }] });
     wsS.columns = [{ width: 42 }, { width: 20 }];
     addTitolo(wsS, 'Simulazione surroga', 2);
@@ -12399,8 +12404,10 @@ async function _buildExcelSimulatore() {
     const sDurata = addData(wsS, ['Nuova durata (anni)', nuovaDurata], {});
 
     addSezione(wsS, 'Situazione prima della surroga', 2);
-    const sSaldo = addData(wsS, ['Debito residuo', F(`'Piano 30 anni'!F${rigaAnnoSurroga}`, rigaSurroga.saldo)], { eur: [2] });
-    addData(wsS, ['Rata corrente', F(`'Piano 30 anni'!B${rigaAnnoSurroga}`, rigaSurroga.rata)], { zebra: true, eur: [2] });
+    // Letti dal dettaglio mensile con INDEX: cambiando "Anno di surroga" si aggiornano (qualsiasi anno, non solo 0-10)
+    const colG = `'Piano 30 anni'!$G$${ref30.firstM}:$G$${ref30.lastM}`, colB = `'Piano 30 anni'!$B$${ref30.firstM}:$B$${ref30.lastM}`;
+    const sSaldo = addData(wsS, ['Debito residuo', F(`IF(B${sAnno.number}<=0,'Piano 30 anni'!$B$${ref30.rCap.number},INDEX(${colG},MIN(B${sAnno.number}*12,${ref30.lastM - ref30.firstM + 1})))`, rigaSurroga.saldo)], { eur: [2] });
+    const sRataCorr = addData(wsS, ['Rata corrente', F(`INDEX(${colB},MIN(B${sAnno.number}*12+1,${ref30.lastM - ref30.firstM + 1}))`, rigaSurroga.rata)], { zebra: true, eur: [2] });
     addData(wsS, ['Durata residua se non surroghi', F(`30-B${sAnno.number}`, 30-annoSurroga)], {});
 
     addSezione(wsS, 'Situazione dopo la surroga', 2);
@@ -12409,7 +12416,8 @@ async function _buildExcelSimulatore() {
     const sNuovaRata = addData(wsS, ['Nuova rata (PMT)', F(`-PMT(B${sNuovoRateM.number},B${sNRateNuovo.number},B${sSaldo.number})`, nuovaRata)], { bold: true, eur: [2] });
 
     addSezione(wsS, 'Confronto', 2);
-    addData(wsS, ['Variazione rata mensile', F(`B${sNuovaRata.number}-'Piano 30 anni'!B${rigaAnnoSurroga}`, nuovaRata - rigaSurroga.rata)], { eur: [2] });
+    addData(wsS, ['Variazione rata mensile', F(`B${sNuovaRata.number}-B${sRataCorr.number}`, nuovaRata - rigaSurroga.rata)], { eur: [2] });
+    [sAnno, sTasso, sDurata].forEach(r => { const c = r.getCell(2); c.fill = fill('FFFFF8DC'); c.font = { name: FONT, size: 10, color: { argb: 'FF1F4FBF' } }; });
     addSub(wsS, 'Stima indicativa — la banca applica costi di istruttoria ed eventuali penali da considerare separatamente. Cambia tasso o durata qui sopra per aggiornare tutto.', 2);
   }
 
