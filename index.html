@@ -5851,9 +5851,15 @@ async function _buildExcelDashboard() {
   const wd = wb.addWorksheet('Detrazioni', { views: [{ showGridLines: false }], pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
   // ───────── Computo ─────────
   const wc = wb.addWorksheet('Computo', { views: [{ showGridLines: false, state: 'frozen', ySplit: 4 }], pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
-  wc.columns = [6, 14, 52, 7, 11, 13, 15, 15, 15, 14, 15, 16].map(w => ({ width: w }));
-  titolo(wc, 'COMPUTO METRICO', 'Modifica l\'importo lordo (giallo): sconto, IVA e totali si aggiornano nel foglio Simulazione', 12);
-  const heads = ['N.', 'Tariffa', 'Descrizione lavoro', 'U.M.', 'Quantità', 'Prezzo unit.', 'Importo lordo', 'Sconto ripartito', 'Imponibile netto', 'IVA', 'Totale voce', 'Categoria'];
+  wc.columns = [6, 14, 52, 7, 11, 13, 15, 15, 15, 14, 15, 16, 16, 12].map(w => ({ width: w }));
+  titolo(wc, 'COMPUTO METRICO', 'Celle gialle modificabili: importo lordo, agevolazione (br = Ristrutturazione · eco-iso = Ecobonus isolamento · eco-inf = infissi · eco-pdc = clima/PdC · pro-quota = ripartita sulle altre · non-detraibile) e % in Ecobonus PdC. Simulazione e Detrazioni si aggiornano', 14);
+  wc.getRow(2).height = 28; wc.getCell(2, 1).alignment = { indent: 1, wrapText: true, vertical: 'middle' };
+  const heads = ['N.', 'Tariffa', 'Descrizione lavoro', 'U.M.', 'Quantità', 'Prezzo unit.', 'Importo lordo', 'Sconto ripartito', 'Imponibile netto', 'IVA', 'Totale voce', 'Categoria', 'Agevolazione', '% in Ecobonus PdC'];
+  // Allocazione di ogni voce alle agevolazioni: stessa regola di calcolaTotPerContenitore()
+  const dAll = calcolaTotPerContenitore();
+  const splitMap = agevState.split || {};
+  const allocVoce = v => agevState.allocazioni[v.id] || MAPPA_DEFAULT[v.numero] || 'br';
+  const splitVoce = v => { const a = allocVoce(v), sp = splitMap[v.id]; return (sp > 0 && a !== 'pro-quota' && a !== 'non-detraibile') ? sp / 100 : 0; };
   wc.getRow(4).values = heads; wc.getRow(4).height = 26;
   heads.forEach((_, i) => { const c = wc.getCell(4, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(SLATE); c.border = border; c.alignment = { horizontal: i >= 4 && i <= 10 ? 'right' : 'left', vertical: 'middle', wrapText: true }; });
   const fs = t.fattoreSconto;
@@ -5863,28 +5869,75 @@ async function _buildExcelDashboard() {
     row.values = [
       isNaN(+v.numero) || v.numero === '' ? (v.numero || '') : +v.numero, v.tariffa || '', v.descrizione || '', v.um || '',
       v.quantita != null && v.quantita !== '' ? +v.quantita : null, v.prezzoUnit != null ? +v.prezzoUnit : null,
-      lordo, F(`G${rr}*(1-Simulazione!$B$${R.fattore})`, sc), F(`G${rr}-H${rr}`, net), F(`I${rr}*Simulazione!$B$${R.ivaL}`, iva), F(`I${rr}+J${rr}`, net + iva), v.categoria || ''
+      lordo, F(`G${rr}*(1-Simulazione!$B$${R.fattore})`, sc), F(`G${rr}-H${rr}`, net), F(`I${rr}*Simulazione!$B$${R.ivaL}`, iva), F(`I${rr}+J${rr}`, net + iva), v.categoria || '',
+      allocVoce(v), splitVoce(v) || null
     ];
-    for (let c = 1; c <= 12; c++) { const x = row.getCell(c); x.font = font(); x.border = border; x.alignment = { vertical: 'top', wrapText: c === 3 || c === 12 }; if (i % 2) x.fill = fill(ZEBRA); }
+    row.getCell(13).dataValidation = { type: 'list', allowBlank: false, formulae: ['"br,eco-iso,eco-inf,eco-pdc,pro-quota,non-detraibile"'] };
+    row.getCell(14).numFmt = '0%';
+    for (let c = 1; c <= 14; c++) { const x = row.getCell(c); x.font = font(); x.border = border; x.alignment = { vertical: 'top', wrapText: c === 3 || c === 12 }; if (i % 2) x.fill = fill(ZEBRA); }
     row.getCell(5).numFmt = QTA; [6, 7, 8, 9, 10, 11].forEach(c => row.getCell(c).numFmt = EUR);
-    row.getCell(7).fill = fill(INPUT); row.getCell(7).font = font({ color: { argb: 'FF1F4FBF' } });
+    [7, 13, 14].forEach(c => { row.getCell(c).fill = fill(INPUT); row.getCell(c).font = font({ color: { argb: 'FF1F4FBF' } }); });
     row.getCell(1).alignment = row.getCell(4).alignment = { horizontal: 'center', vertical: 'top' };
   });
   const tr = 5 + n;
   wc.mergeCells(tr, 1, tr, 6);
   wc.getCell(tr, 1).value = 'TOTALE'; wc.getCell(tr, 1).alignment = { horizontal: 'right' };
-  for (let c = 1; c <= 12; c++) { const x = wc.getCell(tr, c); x.fill = fill(TOT); x.font = font({ bold: true }); x.border = { ...border, top: { style: 'medium', color: { argb: SLATE } } }; }
+  for (let c = 1; c <= 14; c++) { const x = wc.getCell(tr, c); x.fill = fill(TOT); x.font = font({ bold: true }); x.border = { ...border, top: { style: 'medium', color: { argb: SLATE } } }; }
   const tv = { G: totLordo, H: totLordo - t.totImp, I: t.totImp, J: t.totIva, K: t.totLavori };
   Object.entries(tv).forEach(([col, val]) => { const x = wc.getCell(`${col}${tr}`); x.value = F(`SUM(${col}5:${col}${4 + n})`, val); x.numFmt = EUR; });
-  wc.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4 + n, column: 12 } };
+  wc.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4 + n, column: 14 } };
 
   // ═════════ MUTUO: parametri, esito con estinzioni, riepilogo annuo ═════════
   const PMAX = 480, P0 = 6, PL = P0 + PMAX - 1;            // piano fino a 40 anni (righe 6..485)
   const dataInizioStr = /^\d{4}-\d{2}/.test(mut.dataInizio || '') ? mut.dataInizio : new Date().toISOString().slice(0, 7);
   const [y0, m0] = dataInizioStr.split('-').map(Number);
   const tipoEst = mut.tipoEst === 'rata' ? 'rata' : 'durata';
+
+  // ── Dati delle detrazioni: preparati prima del piano mutuo perché i rimborsi 730 possono estinguerlo ──
+  const dA = dAll;
+  const simTr = trancheDaSimulatoreFiscale();
+  const simRows = simTr ? ((typeof simFiscaleState !== 'undefined' && simFiscaleState) || state.simFiscale || []) : [];
+  const annoUno = simTr ? SIM_FISCALE_ANNO_1 : (parseInt(dA.anno) || 2026);
+  const ie = interessiExtraAttivi();
+  const cumul = simTr ? 'NO' : 'SI';
+  // Spesa per agevolazione = lavori assegnati + quota delle voci "pro-quota" + quota onorari (come l'app)
+  const origSpesa = CONTENITORI.map(c => {
+    const dir = (dA.vociPerContenitore[c.id] || []).reduce((t, v) => t + (v.baseIvaInclusa || 0), 0);
+    const ono = (dA.onorariPerCont && dA.onorariPerCont[c.id]) || 0, tot = dA.totPerContenitore[c.id] || 0;
+    return { dir, pq: tot - dir - ono, ono, tot };
+  });
+  const righeSpesa = CONTENITORI.map(c => {
+    const sr = simRows.find(r => r.id === c.id);
+    const sp = dA.totPerContenitore[c.id] || 0;
+    if (sr) return { label: c.label, spesa: sp, entro: sr.fatturatoEntro2026 || 0, entroF: false, mass: sr.massimale2026 || 0, a1: (sr.aliquota2026 || 0) / 100, a2: (sr.aliquota2027 || 0) / 100 };
+    return { label: c.label, spesa: sp, entro: simTr ? 0 : sp, entroF: !simTr, mass: maxSpesaContenitore(c.id), a1: dA.aliq, a2: dA.aliq };
+  });
+  const spesaMob = state.bonusMobili?.spesa || 0;
+  righeSpesa.push({ label: 'Bonus Mobili ed elettrodomestici', spesa: spesaMob, entro: spesaMob, entroF: true, mass: maxSpesaBonusMobili(), a1: ALIQUOTA_BONUS_MOBILI, a2: ALIQUOTA_BONUS_MOBILI, mobili: true });
+  const detX = righeSpesa.map(r => {
+    const g = Math.min(r.entro, r.mass);
+    const hh = r.mobili ? 0 : (cumul === 'SI' ? Math.max(0, Math.min(r.spesa, r.mass) - g) : Math.max(0, r.spesa - g));
+    return { g, h: hh, d1: g * r.a1, d2: hh * r.a2 };
+  });
+  const totD = k => detX.reduce((t, x) => t + x[k], 0);
+  const D1 = totD('d1') /* include mobili */, D2 = totD('d2');
+  const NOLIM = 999999999, FMT_LIM = '[>=999999999]"nessun limite";#,##0.00 "€"';
+  const lim16 = (red, figli) => red <= 75000 ? NOLIM : (red <= 100000 ? 14000 : 8000) * (figli >= 3 ? 1 : figli === 2 ? 0.85 : figli === 1 ? 0.7 : 0.5);
+  const limA = lim16(dA.redditoA || 0, dA.figli || 0), limB = lim16(dA.redditoB || 0, dA.figli || 0);
+  const pregrX = a => (state.detrPregresse || []).reduce((t, d) => t + (((a + 1) >= d.annoInizio && (a + 1) < d.annoInizio + d.rateResidue) ? (d.rataAnnua || 0) : 0), 0);
+  const lavoriX = a => {   // quota lavori + mobili spettante nell'anno di redditi a (dopo limite 16-ter)
+    const q = (a >= annoUno && a <= annoUno + 9 ? D1 / 10 : 0) + (a >= annoUno + 1 && a <= annoUno + 10 ? D2 / 10 : 0);
+    const qa = q * 0.5, qb = q - qa;
+    return { q, qa, qb, fa: Math.min(qa, limA * dA.aliq), fb: Math.min(qb, limB * dA.aliq) };
+  };
+  // Righe del foglio Detrazioni (fisse: servono anche alle formule del piano mutuo)
+  const nS = righeSpesa.length, S0 = 20, SL = S0 + nS - 1, ST = SL + 1;
+  const A0 = ST + 4, AN = 11, AL = A0 + AN - 1, AT = AL + 1;   // piano annuale: 11 anni (la 2ª tranche finisce un anno dopo)
+  const DH = AT + 5, DC0 = DH + 1, DCL = DC0 + CONTENITORI.length - 1, DCT = DCL + 1;   // "da dove arriva la spesa"
+  const usa730 = (mut.estinzioni || []).some(e => String(e.id || '').startsWith('730-auto-')) ? 'SI' : 'NO';
+
   const estPerRiga = new Array(PMAX).fill(0);
-  (mut.estinzioni || []).forEach(e => {
+  (mut.estinzioni || []).filter(e => !(usa730 === 'SI' && String(e.id || '').startsWith('730-auto-'))).forEach(e => {
     const [y, m] = String(e.data || '').split('-').map(Number);
     const idx = (y - y0) * 12 + (m - m0);
     if (idx >= 0 && idx < PMAX) estPerRiga[idx] += Number(e.importo) || 0;
@@ -5893,9 +5946,11 @@ async function _buildExcelDashboard() {
   // (anteprime su telefono che non ricalcolano) e come controllo incrociato.
   const nRate = durata * 12, rm = tasso / 12;
   const pianoX = [];
-  { let sp = cap, rp = 0, ep = 0;
+  const intY = {};
+  { let sp = cap, rp = 0, ep = 0, kPrev = 0, annoPrev = null;
     for (let i = 1; i <= PMAX; i++) {
-      let rata = 0, int = 0, cq = 0, est = 0, sal = 0;
+      let rata = 0, int = 0, cq = 0, est = 0, sal = 0, rimb = 0;
+      const miR = (m0 - 1) + (i - 1), annoR = y0 + Math.floor(miR / 12);
       if (sp > 0.005) {
         const rest = nRate - (i - 1);
         if (i === 1) rata = rataMut;
@@ -5903,12 +5958,19 @@ async function _buildExcelDashboard() {
         else rata = rp;
         rata = Math.min(rata, sp * (1 + rm));   // l'ultima rata chiude solo il debito residuo
         int = sp * rm; cq = Math.min(rata - int, sp);
-        est = Math.max(0, Math.min(estPerRiga[i - 1], sp - cq));
+        const Y = annoR - 1;
+        if (usa730 === 'SI' && miR % 12 === 6 && Y >= annoUno && Y <= annoUno + AN - 1) {
+          const l = lavoriX(Y);
+          const di = (ie && Y === ie.anno) ? ie.importo : 0.19 * Math.min(i > 7 ? (intY[Y] || 0) : 0, 4000);
+          rimb = l.fa + l.fb + pregrX(Y) + di;
+        }
+        est = Math.max(0, Math.min(estPerRiga[i - 1] + rimb, sp - cq));
         sal = Math.max(0, sp - cq - est);
       }
-      const mi = (m0 - 1) + (i - 1);
-      pianoX.push({ i, anno: y0 + Math.floor(mi / 12), data: new Date(Date.UTC(y0 + Math.floor(mi / 12), mi % 12, 1)), rata, int, cq, est, sal });
-      sp = sal; rp = rata; ep = est;
+      intY[annoR] = (intY[annoR] || 0) + int;
+      const kInt = (i === 1 || annoR !== annoPrev) ? int : kPrev + int;
+      pianoX.push({ i, anno: annoR, data: new Date(Date.UTC(annoR, miR % 12, 1)), rata, int, cq, est, sal, rimb, kInt });
+      sp = sal; rp = rata; ep = est; kPrev = kInt; annoPrev = annoR;
     }
   }
   const sumP = k => pianoX.reduce((s, r) => s + r[k], 0);
@@ -5940,6 +6002,8 @@ async function _buildExcelDashboard() {
   ml(15, 'Data prima rata', new Date(Date.UTC(y0, m0 - 1, 1)), { input: true, fmt: 'mm/yyyy' });
   ml(16, 'Con un\'estinzione anticipata riduci…', tipoEst, { input: true, fmt: '@', note: '"durata" = stessa rata, finisci prima · "rata" = stessa scadenza, rata più bassa' });
   wm.getCell(16, 2).dataValidation = { type: 'list', allowBlank: false, formulae: ['"durata,rata"'] };
+  ml(17, 'Usa i rimborsi 730 per estinguere il mutuo? (SI / NO)', usa730, { input: true, fmt: '@', note: 'SI = ogni luglio il rimborso del 730 (calcolato nel foglio Detrazioni) riduce il debito, come "Genera piano 730" nell\'app' });
+  wm.getCell(17, 2).dataValidation = { type: 'list', allowBlank: false, formulae: ['"SI,NO"'] };
   secM(18, 'ESITO CON LE ESTINZIONI ANTICIPATE');
   const totEst = sumP('est'), totIntEff = sumP('int');
   ml(19, 'Totale estinzioni anticipate', F(`'Piano mutuo'!H4`, totEst));
@@ -5978,14 +6042,16 @@ async function _buildExcelDashboard() {
   wm.addConditionalFormatting({ ref: 'A30:H70', rules: [{ type: 'expression', formulae: ['AND($B30=0,$E30=0)'], style: { font: { color: { argb: 'FFBBBBBB' } } } }] });
 
   // ═════════ PIANO MUTUO: una riga per rata, estinzioni modificabili ═════════
-  wp.columns = [7, 11, 8, 14, 14, 15, 16, 16, 16].map(w => ({ width: w }));
-  titolo(wp, 'PIANO DI AMMORTAMENTO', 'Scrivi un importo nella colonna gialla "Estinzione prevista" nel mese in cui vuoi rimborsare: rate, interessi e durata si ricalcolano', 9);
-  const hP = ['N.', 'Mese', 'Anno', 'Rata', 'Interessi', 'Quota capitale', 'Estinzione prevista', 'Estinzione applicata', 'Debito residuo'];
+  wp.columns = [7, 11, 8, 14, 14, 15, 16, 16, 16, 16, 15].map(w => ({ width: w }));
+  titolo(wp, 'PIANO DI AMMORTAMENTO', 'Scrivi un importo nella colonna gialla "Estinzione prevista" nel mese in cui vuoi rimborsare. Se nel foglio Mutuo i rimborsi 730 sono attivi (SI), a luglio si aggiungono da soli: rate, interessi e durata si ricalcolano', 11);
+  wp.getRow(2).height = 28; wp.getCell(2, 1).alignment = { indent: 1, wrapText: true, vertical: 'middle' };
+  const hP = ['N.', 'Mese', 'Anno', 'Rata', 'Interessi', 'Quota capitale', 'Estinzione prevista', 'Estinzione applicata', 'Debito residuo', 'di cui rimborso 730', 'Interessi da inizio anno'];
   wp.getRow(P0 - 1).values = hP; wp.getRow(P0 - 1).height = 28;
   hP.forEach((_, i) => { const c = wp.getCell(P0 - 1, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(i === 6 ? 'FF8A6D1A' : SLATE); c.border = border; c.alignment = { horizontal: i >= 3 ? 'right' : 'center', vertical: 'middle', wrapText: true }; });
   wp.getCell(4, 3).value = 'TOTALE';
-  [['D', 'rata'], ['E', 'int'], ['F', 'cq'], ['H', 'est']].forEach(([col, k]) => { wp.getCell(`${col}4`).value = F(`SUM(${col}${P0}:${col}${PL})`, sumP(k)); wp.getCell(`${col}4`).numFmt = EUR; });
-  for (let c = 1; c <= 9; c++) { const x = wp.getCell(4, c); x.font = font({ bold: true }); x.fill = fill(TOT); x.border = border; }
+  [['D', 'rata'], ['E', 'int'], ['F', 'cq'], ['H', 'est'], ['J', 'rimb']].forEach(([col, k]) => { wp.getCell(`${col}4`).value = F(`SUM(${col}${P0}:${col}${PL})`, sumP(k)); wp.getCell(`${col}4`).numFmt = EUR; });
+  for (let c = 1; c <= 11; c++) { const x = wp.getCell(4, c); x.font = font({ bold: true }); x.fill = fill(TOT); x.border = border; }
+  const DR = col => `Detrazioni!$${col}$${A0}:$${col}$${AL}`;
   const NR = 'Mutuo!$B$5*12';
   pianoX.forEach((p, k) => {
     const R = P0 + k, prev = k === 0 ? 'Mutuo!$B$4' : `I${R - 1}`, rest = `(${NR}-(A${R}-1))`;
@@ -6000,34 +6066,27 @@ async function _buildExcelDashboard() {
       F(`IF(${prev}<=0.005,0,${prev}*Mutuo!$B$6/12)`, p.int),
       F(`IF(${prev}<=0.005,0,MIN(D${R}-E${R},${prev}))`, p.cq),
       estPerRiga[k] > 0 ? estPerRiga[k] : null,
-      F(`IF(${prev}<=0.005,0,MAX(0,MIN(N(G${R}),${prev}-F${R})))`, p.est),
-      F(`IF(${prev}<=0.005,0,MAX(0,${prev}-F${R}-H${R}))`, p.sal)
+      F(`IF(${prev}<=0.005,0,MAX(0,MIN(N(G${R})+J${R},${prev}-F${R})))`, p.est),
+      F(`IF(${prev}<=0.005,0,MAX(0,${prev}-F${R}-H${R}))`, p.sal),
+      // Rimborso 730 di luglio = detrazioni dell'anno prima (lavori + pregresse dal foglio Detrazioni,
+      // interessi dell'anno prima letti 7 righe sopra = dicembre): nessun riferimento circolare
+      F(`IF(OR(Mutuo!$B$17<>"SI",MONTH(B${R})<>7,${prev}<=0.005,COUNTIF(${DR('A')},C${R}-1)=0),0,`
+        + `IF(N(Detrazioni!$B$14)>0,MIN(Detrazioni!$B$14,X),X))`.replace(/X/g,
+          `(SUMIFS(${DR('F')},${DR('A')},C${R}-1)+SUMIFS(${DR('G')},${DR('A')},C${R}-1)+SUMIFS(${DR('K')},${DR('A')},C${R}-1)`
+          + `+IF(AND(N(Detrazioni!$B$13)>0,C${R}-1=Detrazioni!$B$12),Detrazioni!$B$13,0.19*MIN(${k >= 7 ? `K${R - 7}` : '0'},4000)))`), p.rimb),
+      F(k === 0 ? `E${R}` : `IF(C${R}<>C${R - 1},E${R},K${R - 1}+E${R})`, p.kInt)
     ];
     const row = wp.getRow(R);
-    for (let c = 1; c <= 9; c++) { const x = row.getCell(c); x.font = font(); x.border = border; if (c >= 4) x.numFmt = EUR; x.alignment = { horizontal: c <= 3 ? 'center' : 'right' }; }
+    for (let c = 1; c <= 11; c++) { const x = row.getCell(c); x.font = font(); x.border = border; if (c >= 4) x.numFmt = EUR; x.alignment = { horizontal: c <= 3 ? 'center' : 'right' }; }
     row.getCell(2).numFmt = 'mm/yyyy'; row.getCell(3).numFmt = '0';
     row.getCell(7).fill = fill(INPUT); row.getCell(7).font = font({ color: { argb: 'FF1F4FBF' } });
   });
-  wp.addConditionalFormatting({ ref: `A${P0}:I${PL}`, rules: [
+  wp.addConditionalFormatting({ ref: `A${P0}:K${PL}`, rules: [
     { type: 'expression', priority: 1, formulae: [`$H${P0}>0`], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: 'FFE3EFE6' } }, font: { bold: true, color: { argb: 'FF2E6B4F' } } } },
     { type: 'expression', priority: 2, formulae: [`$D${P0}=0`], style: { font: { color: { argb: 'FFBBBBBB' } } } }
   ] });
 
   // ═════════ DETRAZIONI: spese per agevolazione, limiti, piano annuale ═════════
-  const dA = calcolaTotPerContenitore();
-  const simTr = trancheDaSimulatoreFiscale();
-  const simRows = simTr ? ((typeof simFiscaleState !== 'undefined' && simFiscaleState) || state.simFiscale || []) : [];
-  const annoUno = simTr ? SIM_FISCALE_ANNO_1 : (parseInt(dA.anno) || 2026);
-  const ie = interessiExtraAttivi();
-  const righeSpesa = CONTENITORI.map(c => {
-    const sr = simRows.find(r => r.id === c.id);
-    if (sr) return { label: c.label, spesa: sr.spesaAllocata || 0, entro: sr.fatturatoEntro2026 || 0, mass: sr.massimale2026 || 0, a1: (sr.aliquota2026 || 0) / 100, a2: (sr.aliquota2027 || 0) / 100 };
-    const sp = dA.totPerContenitore[c.id] || 0;
-    return { label: c.label, spesa: sp, entro: simTr ? 0 : sp, mass: maxSpesaContenitore(c.id), a1: dA.aliq, a2: dA.aliq };
-  });
-  const spesaMob = state.bonusMobili?.spesa || 0;
-  righeSpesa.push({ label: 'Bonus Mobili ed elettrodomestici', spesa: spesaMob, entro: spesaMob, mass: maxSpesaBonusMobili(), a1: ALIQUOTA_BONUS_MOBILI, a2: ALIQUOTA_BONUS_MOBILI, mobili: true });
-  const cumul = simTr ? 'NO' : 'SI';
   wd.columns = [{ width: 34 }, ...Array.from({ length: 15 }, () => ({ width: 15 }))];
   titolo(wd, 'DETRAZIONI FISCALI', 'Celle gialle modificabili. Gli interessi del mutuo arrivano dal foglio "Piano mutuo". Ogni detrazione si recupera in 10 rate annuali (rimborso 730 a luglio dell\'anno dopo)', 16);
   const secD = (rr, txt, span) => { wd.mergeCells(rr, 1, rr, span || 16); const c = wd.getCell(rr, 1); c.value = txt; c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill('FF5B6B82'); c.alignment = { indent: 1 }; };
@@ -6039,8 +6098,6 @@ async function _buildExcelDashboard() {
     if (o.input) b.fill = fill(INPUT); if (o.bold) a.fill = b.fill = fill(TOT);
     if (o.note) { wd.mergeCells(rr, 3, rr, 12); const c = wd.getCell(rr, 3); c.value = o.note; c.font = font({ size: 9, italic: true, color: { argb: 'FF777777' } }); c.alignment = { vertical: 'middle', wrapText: true }; }
   };
-  const NOLIM = 999999999, FMT_LIM = '[>=999999999]"nessun limite";#,##0.00 "€"';
-  const lim16 = (red, figli) => red <= 75000 ? NOLIM : (red <= 100000 ? 14000 : 8000) * (figli >= 3 ? 1 : figli === 2 ? 0.85 : figli === 1 ? 0.7 : 0.5);
   secD(4, 'PARAMETRI');
   dl(5, 'Anno delle spese (1ª tranche)', annoUno, { input: true, fmt: '0', note: 'Le spese pagate entro il 31/12 di quest\'anno danno la 1ª rata nella dichiarazione dell\'anno dopo' });
   dl(6, 'Reddito intestatario A', dA.redditoA || 0, { input: true });
@@ -6053,55 +6110,45 @@ async function _buildExcelDashboard() {
   dl(12, 'Detrazione interessi già nota: anno', ie ? ie.anno : null, { input: true, fmt: '0', note: 'Es. vecchio mutuo + intermediazione: sostituisce il calcolo dal piano per quell\'anno. Lascia vuoto se non serve' });
   dl(13, 'Detrazione interessi già nota: importo', ie ? ie.importo : null, { input: true });
   dl(14, 'Imposta IRPEF annua disponibile A+B (facoltativo)', null, { input: true, note: 'Se la compili, la parte di detrazione che la supera viene segnalata come persa (incapienza)' });
-  const limA = lim16(dA.redditoA || 0, dA.figli || 0), limB = lim16(dA.redditoB || 0, dA.figli || 0);
   const limF = c => `IF(${c}<=75000,${NOLIM},IF(${c}<=100000,14000,8000)*IF($B$8>=3,1,IF($B$8=2,0.85,IF($B$8=1,0.7,0.5))))`;
   dl(15, 'Limite art. 16-ter A (spesa annua)', F(limF('B6'), limA), { fmt: FMT_LIM, note: 'Oltre 75.000 € di reddito le spese detraibili annue hanno un tetto' });
   dl(16, 'Limite art. 16-ter B (spesa annua)', F(limF('B7'), limB), { fmt: FMT_LIM });
 
-  const nS = righeSpesa.length, S0 = 20, SL = S0 + nS - 1, ST = SL + 1;
   secD(18, 'SPESE E DETRAZIONE SPETTANTE');
   const hS = ['Agevolazione', 'Spesa totale (IVA incl.)', 'di cui pagata entro il 31/12 anno 1', 'Massimale', 'Aliquota anno 1', 'Aliquota anno 2', 'Ammessa anno 1', 'Ammessa anno 2', 'Detrazione anno 1', 'Detrazione anno 2', 'DETRAZIONE TOTALE', 'Spesa non detraibile'];
   wd.getRow(19).values = hS; wd.getRow(19).height = 40;
   hS.forEach((_, i) => { const c = wd.getCell(19, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(SLATE); c.border = border; c.alignment = { horizontal: i ? 'right' : 'left', vertical: 'middle', wrapText: true }; });
-  const detX = righeSpesa.map(r => {
-    const g = Math.min(r.entro, r.mass);
-    const hh = r.mobili ? 0 : (cumul === 'SI' ? Math.max(0, Math.min(r.spesa, r.mass) - g) : Math.max(0, r.spesa - g));
-    return { g, h: hh, d1: g * r.a1, d2: hh * r.a2 };
-  });
   righeSpesa.forEach((r, k) => {
     const R = S0 + k, x = detX[k];
     wd.getRow(R).values = [
-      r.label, r.spesa, r.entro, r.mass, r.a1, r.mobili ? null : r.a2,
+      r.label,
+      r.mobili ? r.spesa : F(`E${DC0 + k}`, r.spesa),               // lavori: calcolata dal foglio Computo (sezione in fondo)
+      r.entroF ? F(`B${R}`, r.entro) : r.entro,                     // senza Simulatore: tutta la spesa nell'anno 1
+      r.mass, r.a1, r.mobili ? null : r.a2,
       F(`MIN(C${R},D${R})`, x.g),
       r.mobili ? F('0', 0) : F(`IF($B$11="SI",MAX(0,MIN(B${R},D${R})-G${R}),MAX(0,B${R}-G${R}))`, x.h),
       F(`G${R}*E${R}`, x.d1), F(`H${R}*N(F${R})`, x.d2), F(`I${R}+J${R}`, x.d1 + x.d2),
       F(`MAX(0,B${R}-G${R}-H${R})`, Math.max(0, r.spesa - x.g - x.h))
     ];
     for (let c = 1; c <= 12; c++) { const cc = wd.getCell(R, c); cc.font = font({ bold: c === 11 }); cc.border = border; cc.numFmt = c === 5 || c === 6 ? '0%' : EUR; if (k % 2) cc.fill = fill(ZEBRA); cc.alignment = { horizontal: c === 1 ? 'left' : 'right', indent: c === 1 ? 1 : 0 }; }
-    [2, 3, 4, 5].concat(r.mobili ? [] : [6]).forEach(c => { const cc = wd.getCell(R, c); cc.fill = fill(INPUT); cc.font = font({ color: { argb: 'FF1F4FBF' } }); });
+    [3, 4, 5].concat(r.mobili ? [2] : [6]).forEach(c => { const cc = wd.getCell(R, c); cc.fill = fill(INPUT); cc.font = font({ color: { argb: 'FF1F4FBF' } }); });
   });
   wd.getCell(ST, 1).value = 'TOTALE';
-  const totD = k => detX.reduce((s, x) => s + x[k], 0);
   const vS = { B: righeSpesa.reduce((s, r) => s + r.spesa, 0), C: righeSpesa.reduce((s, r) => s + r.entro, 0), G: totD('g'), H: totD('h'), I: totD('d1'), J: totD('d2'), K: totD('d1') + totD('d2'), L: righeSpesa.reduce((s, r, k) => s + Math.max(0, r.spesa - detX[k].g - detX[k].h), 0) };
   Object.entries(vS).forEach(([col, v]) => { wd.getCell(`${col}${ST}`).value = F(`SUM(${col}${S0}:${col}${SL})`, v); });
   for (let c = 1; c <= 12; c++) { const cc = wd.getCell(ST, c); cc.font = font({ bold: true }); cc.fill = fill(TOT); cc.border = { ...border, top: { style: 'medium', color: { argb: SLATE } } }; if (c > 1) cc.numFmt = EUR; cc.alignment = { horizontal: c === 1 ? 'left' : 'right', indent: c === 1 ? 1 : 0 }; }
 
-  // Piano annuale (11 anni: le spese della 2ª tranche finiscono un anno dopo)
-  const A0 = ST + 4, AN = 11, AL = A0 + AN - 1, AT = AL + 1;
+  // Piano annuale
   secD(ST + 2, 'PIANO ANNUALE DEI RECUPERI');
   const hA = ['Anno dei redditi', 'Rimborso (730)', 'Quota lavori + mobili', 'di cui A', 'di cui B', 'Spettante A (limite 16-ter)', 'Spettante B (limite 16-ter)', 'Persa per limite 16-ter', 'Interessi mutuo pagati', 'Detrazione interessi', 'Detrazioni pregresse', 'TOTALE DETRAZIONI', 'Persa per incapienza', 'RECUPERO NETTO', 'Cumulato'];
   wd.getRow(A0 - 1).values = hA; wd.getRow(A0 - 1).height = 40;
   hA.forEach((_, i) => { const c = wd.getCell(A0 - 1, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(i === 10 ? 'FF8A6D1A' : SLATE); c.border = border; c.alignment = { horizontal: i ? 'right' : 'left', vertical: 'middle', wrapText: true }; });
-  const D1 = totD('d1') /* include mobili */, D2 = totD('d2');
-  const intAnnoX = a => pianoX.filter(r => r.anno === a).reduce((s, r) => s + r.int, 0);
-  const pregrX = a => (state.detrPregresse || []).reduce((s, d) => s + (((a + 1) >= d.annoInizio && (a + 1) < d.annoInizio + d.rateResidue) ? (d.rataAnnua || 0) : 0), 0);
+  const intAnnoX = a => pianoX.filter(r => r.anno === a).reduce((t, r) => t + r.int, 0);
   let cumX = 0;
   const pianoD = [];
   for (let k = 0; k < AN; k++) {
     const R = A0 + k, a = annoUno + k;
-    const q = (a >= annoUno && a <= annoUno + 9 ? D1 / 10 : 0) + (a >= annoUno + 1 && a <= annoUno + 10 ? D2 / 10 : 0);
-    const qa = q * 0.5, qb = q - qa;
-    const fa = Math.min(qa, limA * dA.aliq), fb = Math.min(qb, limB * dA.aliq);
+    const { q, qa, qb, fa, fb } = lavoriX(a);
     const ia = intAnnoX(a), di = (ie && a === ie.anno) ? ie.importo : 0.19 * Math.min(ia, 4000);
     const pr = pregrX(a), tot = fa + fb + di + pr;
     cumX += tot;
@@ -6133,6 +6180,35 @@ async function _buildExcelDashboard() {
   const nota = wd.getCell(AT + 2, 1);
   nota.value = 'Note: il limite art. 16-ter (redditi oltre 75.000 €) è applicato come nell\'app, alle sole quote di lavori e mobili. La detrazione interessi (19% fino a 4.000 € di interessi l\'anno) è calcolata sul mutuo nel suo complesso. Valori indicativi: da confermare con il commercialista.';
   nota.font = font({ size: 9, italic: true, color: { argb: 'FF777777' } }); nota.alignment = { wrapText: true, vertical: 'top' }; wd.getRow(AT + 2).height = 30;
+  secD(DH - 1, 'DA DOVE ARRIVA LA SPESA (calcolata dal foglio Computo: cambia sconto, importi o agevolazione delle voci e tutto si aggiorna)');
+  const hO = ['Agevolazione', 'Lavori assegnati (IVA incl.)', 'Quota voci pro-quota', 'Quota onorari tecnico', 'SPESA TOTALE'];
+  wd.getRow(DH).values = hO; wd.getRow(DH).height = 30;
+  hO.forEach((_, i) => { const c = wd.getCell(DH, i + 1); c.font = font({ bold: true, color: { argb: 'FFFFFFFF' } }); c.fill = fill(SLATE); c.border = border; c.alignment = { horizontal: i ? 'right' : 'left', vertical: 'middle', wrapText: true }; });
+  const cK = `Computo!$K$5:$K$${4 + n}`, cM = `Computo!$M$5:$M$${4 + n}`, cN = `Computo!$N$5:$N$${4 + n}`;
+  const dirF = id => !n ? '0' : (id === 'eco-pdc'
+    ? `SUMPRODUCT((${cM}="eco-pdc")*${cK})+SUMPRODUCT(((${cM}="br")+(${cM}="eco-iso")+(${cM}="eco-inf"))*${cK}*${cN})`
+    : `SUMPRODUCT((${cM}="${id}")*${cK}*(1-${cN}))`);
+  const pqF = !n ? '0' : `SUMIF(${cM},"pro-quota",${cK})`;
+  const R_totOn = R.totOn;   // (dentro il ciclo R è la riga)
+  CONTENITORI.forEach((c, k) => {
+    const R = DC0 + k, o = origSpesa[k];
+    wd.getRow(R).values = [
+      c.label,
+      F(dirF(c.id), o.dir),
+      F(`IF(SUM($B$${DC0}:$B$${DCL})>0,${pqF}*B${R}/SUM($B$${DC0}:$B$${DCL}),0)`, o.pq),
+      F(`IF(SUM($B$${DC0}:$C$${DCL})>0,Simulazione!$B$${R_totOn}*(B${R}+C${R})/SUM($B$${DC0}:$C$${DCL}),0)`, o.ono),
+      F(`B${R}+C${R}+D${R}`, o.tot)
+    ];
+    for (let cc = 1; cc <= 5; cc++) { const x = wd.getCell(R, cc); x.font = font({ bold: cc === 5 }); x.border = border; if (cc > 1) x.numFmt = EUR; if (k % 2) x.fill = fill(ZEBRA); x.alignment = { horizontal: cc === 1 ? 'left' : 'right', indent: cc === 1 ? 1 : 0 }; }
+  });
+  wd.getCell(DCT, 1).value = 'TOTALE';
+  ['B', 'C', 'D', 'E'].forEach((col, i) => { wd.getCell(`${col}${DCT}`).value = F(`SUM(${col}${DC0}:${col}${DCL})`, origSpesa.reduce((t, o) => t + [o.dir, o.pq, o.ono, o.tot][i], 0)); });
+  for (let cc = 1; cc <= 5; cc++) { const x = wd.getCell(DCT, cc); x.font = font({ bold: true }); x.fill = fill(TOT); x.border = border; if (cc > 1) x.numFmt = EUR; }
+  wd.mergeCells(DCT + 1, 1, DCT + 1, 12);
+  const nota2 = wd.getCell(DCT + 1, 1);
+  nota2.value = 'Le voci "non-detraibile" restano fuori. Le voci con "% in Ecobonus PdC" sono divise tra la loro agevolazione e la pompa di calore. Le voci "pro-quota" e gli onorari sono ripartiti in proporzione. Il Bonus Mobili si inserisce a mano nella tabella sopra.';
+  nota2.font = font({ size: 9, italic: true, color: { argb: 'FF777777' } }); nota2.alignment = { wrapText: true, vertical: 'top' }; wd.getRow(DCT + 1).height = 28;
+
   const DETR = { ST, AT, totLavori: totD('d1') + totD('d2'), spettante: sumD('fa') + sumD('fb'), interessi: sumD('di'), totale: sumD('tot') };
   if (window.__testExcel) window.__verificaExcel = { pianoX, pianoD, DETR };
 
