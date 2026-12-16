@@ -2,7 +2,7 @@
 // - Pagina: prima la rete (così vedi sempre l'ultima versione), se manca usa la copia salvata.
 // - Librerie Firebase (versione fissa): dalla copia salvata, scaricate una sola volta.
 // - Dati Firestore/Auth: mai in cache, li gestisce Firebase.
-const CACHE = 'mattone-v3';
+const CACHE = 'mattone-v4';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
