@@ -24,6 +24,7 @@
     auto:  { label: 'Automatico', desc: 'Segue il sistema' },
     light: { label: 'Chiaro', desc: 'Sabbia e verde',      bg: '#f7f6f3', surface: '#ffffff', accent: '#0f6e56', text: '#1a1a18', nav: '#ffffff' },
     dark:  { label: 'Scuro',  desc: 'Notte e verde',       bg: '#1a1a18', surface: '#242420', accent: '#25ab80', text: '#f0efe9', nav: '#242420' },
+    mattone: { label: 'Mattone', desc: 'Sabbia e terracotta', bg: '#f8f5f1', surface: '#ffffff', accent: '#a8431f', text: '#221c18', nav: '#ffffff' },
     mare:  { label: 'Mare',   desc: 'Azzurro e blu notte', bg: '#dde9f3', surface: '#fbfdff', accent: '#0a639d', text: '#0d2238', nav: '#0d2c4a' }
   };
   function corrente() {
@@ -1525,6 +1526,161 @@
   #sync-pill.attesa { color: var(--warning); background: var(--warning-light); cursor: pointer; }
   #sync-pill.errore, #sync-pill.conflitto { color: var(--danger); background: var(--danger-light); cursor: pointer; }
   @media (min-width: 769px) { #sync-pill { top: auto; right: auto; bottom: 14px; left: 14px; max-width: 200px; } } /* su PC in basso nella barra laterale: non copre i bottoni */
+
+  /* ════════════════════════════════════════════════════════════
+     RIFINITURA DESIGN — blocco unico in coda al foglio di stile.
+     Per tornare all'aspetto precedente basta cancellarlo.
+     ════════════════════════════════════════════════════════════ */
+  :root { --radius: 10px; --radius-lg: 14px; --nav-w: 240px; --ombra: 0 1px 2px rgba(30,20,10,0.05), 0 1px 8px rgba(30,20,10,0.03); }
+
+  /* Tema "Mattone": il terracotta dell'icona. Il rosso dei pericoli vira al cremisi per restare distinguibile. */
+  :root[data-theme="mattone"] {
+    color-scheme: light;
+    --bg: #f8f5f1;  --surface: #ffffff;  --surface-2: #f2ede7;
+    --border: rgba(60,35,20,0.11);  --border-strong: rgba(60,35,20,0.24);
+    --text: #221c18;  --text-2: #54483f;  --text-3: #74665b;
+    --accent: #a8431f;  --accent-hover: #8a3517;  --accent-light: #f9e8e0;  --accent-text: #7c2f14;  --on-accent: #ffffff;
+    --accent-ring: rgba(168,67,31,0.22);  --overlay: rgba(35,20,10,0.48);  --shadow-up: rgba(60,30,10,0.18);
+    --danger: #a1123a;  --danger-light: #fbe6ec;
+    --warning: #7d5200;  --warning-light: #fbefd2;
+    --info: #185fa5;  --info-light: #e6f1fb;
+    --success: #3b6d11;  --success-light: #eaf3de;
+  }
+
+  body { -webkit-font-smoothing: antialiased; }
+  main { min-width: 0; }                       /* le tabelle larghe non spingono più la pagina fuori schermo */
+  .page { max-width: 1320px; margin: 0 auto; }
+  .page-title { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+  .card { border: 1px solid var(--border); box-shadow: var(--ombra); }
+  .card-header { border-bottom-width: 1px; }
+  .card-title { font-size: 14.5px; }
+
+  /* Etichette in minuscolo: si leggono meglio e gridano meno */
+  label, th, .metric-label, .nav-section-label, .req-doc-label, .dc-group, .ricerca-gruppo, .detr-card-rata-lbl {
+    text-transform: none; letter-spacing: 0;
+  }
+  div[style*="text-transform:uppercase"], span[style*="text-transform:uppercase"] { text-transform: none !important; letter-spacing: 0 !important; }
+  label { font-size: 12.5px; font-weight: 500; }
+  th { font-size: 12px; }
+  .nav-section-label { font-size: 11.5px; }
+  .alloc-card-field label { text-transform: none; font-size: 12px; }
+
+  /* Importi: stesso carattere del testo, cifre a larghezza fissa */
+  body { font-variant-numeric: tabular-nums; }
+  .text-mono, .entity-card-value, .alloc-card-importo, .anno-card-tot, .anno-card-item span:last-child,
+  .anno-card-cum strong, .detr-card-rata-val, .detr-card-meta strong,
+  [style*="font-family:monospace"]:not(input):not(textarea):not(code):not(pre) {
+    font-family: var(--font) !important; font-variant-numeric: tabular-nums;
+  }
+
+  /* Riquadri numerici: tutti bianchi, il significato lo dà il filetto colorato */
+  .metric-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--ombra); min-width: 0; }
+  .metric-label { font-size: 12.5px; margin-bottom: 4px; }
+  .metric-value { font-size: 23px; font-weight: 700; line-height: 1.25; }
+  .metric-sub { font-size: 11.5px; line-height: 1.4; }
+  .metric-card.accent, .metric-card.danger, .metric-card.dc-warn, .metric-card.dc-ok { background: var(--surface); }
+  .metric-card.accent  { box-shadow: inset 3px 0 0 var(--accent),  var(--ombra); }
+  .metric-card.danger  { box-shadow: inset 3px 0 0 var(--danger),  var(--ombra); }
+  .metric-card.dc-warn { box-shadow: inset 3px 0 0 var(--warning), var(--ombra); }
+  .metric-card.dc-ok   { box-shadow: inset 3px 0 0 var(--success), var(--ombra); }
+
+  .btn { border-width: 1px; justify-content: center; }
+  .btn:focus-visible, .nav-link:focus-visible, .bnav-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn svg { flex-shrink: 0; }
+  .btn-sm svg { width: 15px; height: 15px; }
+  input, select, textarea { border-width: 1px; }
+  .page-header .btn:not(.btn-primary) {        /* un solo pulsante colorato per pagina */
+    background: var(--surface) !important; border-color: var(--border-strong) !important; color: var(--text) !important;
+  }
+
+  /* Filtri categoria */
+  #filtri-categoria .btn { border-radius: 999px; padding: 5px 13px; flex-shrink: 0; }
+  #filtri-categoria .btn.active-filter { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+  /* Barra laterale */
+  .nav-link { margin: 1px 10px; padding: 8px 10px; border-radius: var(--radius); }
+  .nav-link[style*="padding-left"] { padding-left: 24px !important; font-size: 13px; }
+  .nav-section-label { padding: 12px 20px 4px; }
+
+  /* Tabelle */
+  th, td { border-bottom-width: 1px; }
+  th { padding: 9px 9px; white-space: nowrap; }
+  td { padding: 10px 9px; }
+  td .btn-sm { min-width: 30px; height: 30px; padding: 0 7px; }
+  td .badge { white-space: nowrap; }
+  .card-header .text-muted { white-space: nowrap; }
+  .page div:has(> table) { overflow-x: auto; }   /* le tabelle larghe scorrono nel loro riquadro, non vengono tagliate */
+  .page-header { flex-wrap: wrap; }
+  @media (min-width: 769px) { .page-header .flex-gap { flex-wrap: wrap; justify-content: flex-end; } }
+  @media (min-width: 769px) and (max-width: 1439px) {
+    table { font-size: 12.5px; }
+    th, td { padding-left: 6px; padding-right: 6px; }
+    #tabella-computo th:nth-child(2), #tabella-computo td:nth-child(2) { display: none; }   /* tariffa: resta nel dettaglio voce e in Excel */
+  }
+
+  @media (min-width: 769px) and (max-width: 1439px) { .metric-value { font-size: 20px; } .metric-card { padding-left: 14px; padding-right: 12px; } }
+  @media (min-width: 1100px) { .form-group:has(#mut-rimborso-730) { grid-column: span 4; } }  /* il testo di aiuto non fa più una colonnina */
+
+  .progress-bar { border-radius: 99px; }
+  input[type="checkbox"] { width: auto; flex-shrink: 0; }            /* le caselle non si allargano più a tutta riga */
+  .card-header label { white-space: nowrap; }
+  .progress-fill { border-radius: 99px; }
+
+  /* ── TELEFONO ── */
+  @media (max-width: 768px) {
+    :root { --nav-w: 0px; }
+    body { display: block; }
+    .form-grid > * { min-width: 0; grid-column: 1 / -1 !important; }   /* finestre "Nuova voce" e "Documento": niente campi tagliati */
+    .page { padding: 16px 14px 96px; }          /* spazio in fondo: il + non copre l'ultimo comando */
+    .page-title { font-size: 25px; }
+    .page-header { margin-bottom: 16px; }
+    .page-header > div:last-child:not(:first-child) {   /* comandi su una riga sola, scorrevole */
+      display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; width: calc(100% + 28px);
+      margin: 0 -14px; padding: 2px 14px; scrollbar-width: none;
+    }
+    .page-header > div:last-child::-webkit-scrollbar, #filtri-categoria::-webkit-scrollbar { display: none; }
+    .page-header .btn { flex-shrink: 0; min-height: 40px; }
+    .page-header .btn-primary { order: -1; }    /* l'azione principale è sempre visibile per prima */
+
+    #filtri-categoria { flex-wrap: nowrap !important; overflow-x: auto; margin: 0 -14px 14px !important; padding: 2px 14px; scrollbar-width: none; }
+
+    .metric-card { padding: 12px 13px; }
+    .metric-label { font-size: 12px; }
+    .metric-value { font-size: 19px; }
+    .metric-sub { font-size: 11px; }
+    .metrics-grid > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }  /* niente riquadri orfani */
+    .sint-card { box-shadow: var(--ombra); }
+    .sint-val { font-size: 16px; font-weight: 700; }
+
+    /* Liste piatte: niente riquadro dentro il riquadro */
+    .card .mobile-cards, .card .mobile-list { gap: 0; padding: 0; }
+    .card .mobile-cards > .voce-card, .card .mobile-cards > .entity-card, .card .mobile-list > .entity-card {
+      background: transparent; border: 0; border-radius: 0; border-bottom: 1px solid var(--border); padding: 14px 16px;
+    }
+    .card .mobile-cards > :last-child, .card .mobile-list > :last-child { border-bottom: 0; }
+    .voce-card-num { background: var(--surface-2); border: 0; }
+    .voce-card-bottom, .entity-card-bottom { border-top: 0; padding-top: 0; }
+    .voce-card-actions .btn, .entity-card-actions .btn { min-height: 40px; }
+    .voce-card-actions .btn-danger, .entity-card-actions .btn-danger {   /* eliminare non deve competere con modificare */
+      flex: 0 0 auto; min-width: 48px; padding-left: 14px; padding-right: 14px; border-color: var(--border-strong);
+    }
+
+    #bottom-nav { height: calc(62px + env(safe-area-inset-bottom, 0px)); border-top-width: 1px; }
+    .bnav-item { font-size: 11px; gap: 2px; }
+    .bnav-item svg { width: 44px; height: 26px; padding: 3px 12px; border-radius: 99px; transition: background .15s; }
+    .bnav-item.active { font-weight: 600; }
+    .bnav-item.active svg { background: var(--accent-light); }
+    .bnav-item span { max-width: 100%; }
+
+    #fab { width: 52px; height: 52px; }
+    #fab { transition: transform .2s, opacity .2s; }
+    #fab.nascosto:not(.open) { transform: translateY(16px) scale(.8); opacity: 0; pointer-events: none; }
+    #fab svg { width: 24px; height: 24px; }
+  }
+  #fab-menu button span { display: flex; justify-content: center; color: var(--accent); }
+  #fab-menu button span svg { width: 20px; height: 20px; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -1672,12 +1828,12 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 </button>
 <div id="fab-menu" role="menu">
-  <button role="menuitem" onclick="azioneFab('foto')"><span>📷</span>Foto di un documento</button>
-  <button role="menuitem" onclick="azioneFab('fattura')"><span>🧾</span>Nuova fattura / pagamento</button>
-  <button role="menuitem" onclick="azioneFab('documento')"><span>📄</span>Nuovo documento</button>
-  <button role="menuitem" onclick="azioneFab('caparra')"><span>💶</span>Caparra / acconto</button>
-  <button role="menuitem" onclick="azioneFab('voce')"><span>🔨</span>Voce del computo</button>
-  <button role="menuitem" onclick="azioneFab('cerca')"><span>🔍</span>Cerca</button>
+  <button role="menuitem" onclick="azioneFab('foto')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg></span>Foto di un documento</button>
+  <button role="menuitem" onclick="azioneFab('fattura')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Nuova fattura / pagamento</button>
+  <button role="menuitem" onclick="azioneFab('documento')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span>Nuovo documento</button>
+  <button role="menuitem" onclick="azioneFab('caparra')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/></svg></span>Caparra / acconto</button>
+  <button role="menuitem" onclick="azioneFab('voce')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4 4-2 2-4-4z"/><path d="M13 9l-9 9 2 2 9-9"/><path d="M12 4l3-1 6 6-1 3"/></svg></span>Voce del computo</button>
+  <button role="menuitem" onclick="azioneFab('cerca')"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.500-4.500"/></svg></span>Cerca</button>
 </div>
 <input type="file" id="fab-camera" accept="image/*" capture="environment" style="display:none" onchange="fotoPerDocumento(this)">
 
@@ -2517,7 +2673,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
           Esporta zip<span class="hide-mobile"> (per commercialista/tecnico)</span>
         </button>
-        <button class="btn" onclick="tutteLeScadenzeInCalendario()" title="Tutte le scadenze future in un file per il calendario">📅<span class="hide-mobile"> Scadenze nel calendario</span></button>
+        <button class="btn" onclick="tutteLeScadenzeInCalendario()" title="Tutte le scadenze future in un file per il calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="hide-mobile"> Scadenze nel calendario</span></button>
         <button class="btn btn-primary" onclick="apriModalDocumento()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Nuovo documento
@@ -3406,7 +3562,7 @@
           <label>Scadenza (opzionale)</label>
           <div style="display:flex;gap:6px">
             <input type="date" id="doc-scadenza" style="flex:1;min-width:0">
-            <button type="button" class="btn btn-sm" title="Aggiungi al calendario" aria-label="Aggiungi la scadenza al calendario" onclick="scadenzaModaleInCalendario()">📅</button>
+            <button type="button" class="btn btn-sm" title="Aggiungi al calendario" aria-label="Aggiungi la scadenza al calendario" onclick="scadenzaModaleInCalendario()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
           </div>
         </div>
         <div class="form-group">
@@ -4309,14 +4465,11 @@ function formatEur(n) {
   return '€\u00a0' + sign + parts[0] + ',' + parts[1];
 }
 
+// Importo "di testata" (riquadri): euro interi con punto delle migliaia, es. € 294.698
 function formatEurK(n) {
-  if (Math.abs(n) >= 1000) {
-    const v = Math.abs(n / 1000);
-    const parts = v.toFixed(1).split('.');
-    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    return '€\u00a0' + (n < 0 ? '-' : '') + parts[0] + ',' + parts[1] + 'k';
-  }
-  return formatEur(n);
+  const v = Math.round(Math.abs(Number(n) || 0));
+  const cifre = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return '€\u00a0' + (Number(n) < 0 && v ? '-' : '') + cifre;
 }
 
 // Legge un numero scritto all'italiana ("1.234,56") ma accetta anche "1234.56", "1234,5",
@@ -5070,8 +5223,8 @@ function renderTabella() {
       <td><span class="badge ${sc}">${sl}</span></td>
       <td>
         <div class="flex-gap" style="justify-content:flex-end;gap:4px">
-          <button class="btn btn-sm" title="Collega fatture" onclick="apriModalCollegamenti('${v.id}')">🔗</button>
-          <button class="btn btn-sm" title="Modifica" onclick="modificaVoce('${v.id}')">✏️</button>
+          <button class="btn btn-sm" title="Collega fatture" aria-label="Collega fatture" onclick="apriModalCollegamenti('${v.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.6 1.6"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.600-1.600"/></svg></button>
+          <button class="btn btn-sm" title="Modifica" aria-label="Modifica" onclick="modificaVoce('${v.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
           <button class="btn btn-sm btn-danger" title="Elimina" onclick="eliminaVoce('${v.id}')">✕</button>
         </div>
       </td>
@@ -5111,8 +5264,8 @@ function renderTabella() {
           </div>
         </div>
         <div class="voce-card-actions">
-          <button class="btn btn-sm" onclick="apriModalCollegamenti('${v.id}')">🔗 Fatture</button>
-          <button class="btn btn-sm" onclick="modificaVoce('${v.id}')">✏️ Modifica</button>
+          <button class="btn btn-sm" onclick="apriModalCollegamenti('${v.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.6 1.6"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.600-1.600"/></svg> Fatture</button>
+          <button class="btn btn-sm" onclick="modificaVoce('${v.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg> Modifica</button>
           <button class="btn btn-sm btn-danger" onclick="eliminaVoce('${v.id}')">✕</button>
         </div>
       </div>`;
@@ -5128,8 +5281,8 @@ function escHtml(s) {
 
 function filtraCategoria(cat, btn) {
   filtroCorrente = cat;
-  document.querySelectorAll('#filtri-categoria .btn').forEach(b => b.style.fontWeight = '');
-  btn.style.fontWeight = '600';
+  document.querySelectorAll('#filtri-categoria .btn').forEach(b => b.classList.remove('active-filter'));
+  btn.classList.add('active-filter');
   renderTabella();
 }
 
@@ -6919,7 +7072,7 @@ function rigaFatturaHTML(f) {
       <td><span class="badge ${info.sc}">${info.sl}</span></td>
       <td>
         <div class="flex-gap" style="justify-content:flex-end;gap:4px" onclick="event.stopPropagation()">
-          <button class="btn btn-sm" title="Modifica" onclick="apriModalFattura('${f.id}')">✏️</button>
+          <button class="btn btn-sm" title="Modifica" aria-label="Modifica" onclick="apriModalFattura('${f.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
           <button class="btn btn-sm btn-danger" title="Elimina" onclick="eliminaFattura('${f.id}')">✕</button>
         </div>
       </td>
@@ -6961,7 +7114,7 @@ function cardFatturaHTML(f) {
           </div>
         </div>
         <div class="voce-card-actions" onclick="event.stopPropagation()">
-          <button class="btn btn-sm" onclick="apriModalFattura('${f.id}')">✏️ Modifica</button>
+          <button class="btn btn-sm" onclick="apriModalFattura('${f.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg> Modifica</button>
           <button class="btn btn-sm btn-danger" onclick="eliminaFattura('${f.id}')">✕ Elimina</button>
         </div>
       </div>`;
@@ -6987,7 +7140,7 @@ function rigaCaparraHTML(c) {
       <td><span class="badge badge-green">Versato</span></td>
       <td>
         <div class="flex-gap" style="justify-content:flex-end;gap:4px" onclick="event.stopPropagation()">
-          <button class="btn btn-sm" title="Modifica" onclick="apriModalCaparra('${c.id}')">✏️</button>
+          <button class="btn btn-sm" title="Modifica" aria-label="Modifica" onclick="apriModalCaparra('${c.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
           <button class="btn btn-sm btn-danger" title="Elimina" onclick="eliminaCaparra('${c.id}')">✕</button>
         </div>
       </td>
@@ -7016,7 +7169,7 @@ function cardCaparraHTML(c) {
           </div>
         </div>
         <div class="voce-card-actions" onclick="event.stopPropagation()">
-          <button class="btn btn-sm" onclick="apriModalCaparra('${c.id}')">✏️ Modifica</button>
+          <button class="btn btn-sm" onclick="apriModalCaparra('${c.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg> Modifica</button>
           <button class="btn btn-sm btn-danger" onclick="eliminaCaparra('${c.id}')">✕ Elimina</button>
         </div>
       </div>`;
@@ -9801,7 +9954,7 @@ function renderEstinzioni() {
             : '<span class="badge badge-gray" style="font-size:10px">manuale</span>'}</td>
           <td>
             <div class="flex-gap" style="gap:4px;justify-content:flex-end">
-              <button class="btn btn-sm" onclick="apriModalEstinzione('${e.id}')">✏️</button>
+              <button class="btn btn-sm" onclick="apriModalEstinzione('${e.id}')" aria-label="Modifica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
               <button class="btn btn-sm btn-danger" onclick="eliminaEstinzione('${e.id}')">✕</button>
             </div>
           </td>
@@ -9823,7 +9976,7 @@ function renderEstinzioni() {
             : '<span class="badge badge-gray">manuale</span>'}
         </div>
         <div class="entity-card-actions">
-          <button class="btn btn-sm" onclick="apriModalEstinzione('${e.id}')">✏️ Modifica</button>
+          <button class="btn btn-sm" onclick="apriModalEstinzione('${e.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg> Modifica</button>
           <button class="btn btn-sm btn-danger" onclick="eliminaEstinzione('${e.id}')">✕ Elimina</button>
         </div>
       </div>`).join('')}
@@ -11888,7 +12041,7 @@ function renderDetrPregresse() {
       <td class="text-right">${d.rateResidue}</td>
       <td class="text-right text-mono" style="font-weight:600">${formatEur(d.rataAnnua * d.rateResidue)}</td>
       <td><div class="flex-gap" style="gap:4px;justify-content:flex-end">
-        <button class="btn btn-sm" onclick="apriModalDetrazionePregr('${d.id}')">✏️</button>
+        <button class="btn btn-sm" onclick="apriModalDetrazionePregr('${d.id}')" aria-label="Modifica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
         <button class="btn btn-sm btn-danger" onclick="eliminaDetrPregr('${d.id}')">✕</button>
       </div></td>
     </tr>`).join('')}</tbody></table>
@@ -11911,7 +12064,7 @@ function renderDetrPregresse() {
           </div>
         </div>
         <div class="entity-card-actions">
-          <button class="btn btn-sm" onclick="apriModalDetrazionePregr('${d.id}')">✏️ Modifica</button>
+          <button class="btn btn-sm" onclick="apriModalDetrazionePregr('${d.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg> Modifica</button>
           <button class="btn btn-sm btn-danger" onclick="eliminaDetrPregr('${d.id}')">✕ Elimina</button>
         </div>
       </div>`).join('')}
@@ -14941,7 +15094,7 @@ function htmlDocPill(x, attese) {
     <span class="dc-doc-name" title="${escHtml(d.nome || '')}">${escHtml(d.nome || '—')}</span>
     ${dataFmt ? `<span class="dc-doc-meta">${dataFmt}</span>` : ''}
     ${stato}${file}
-    <button type="button" class="dc-ico" title="Modifica" onclick="apriModalDocumento('${d.id}')">✏️</button>
+    <button type="button" class="dc-ico" title="Modifica" aria-label="Modifica" onclick="apriModalDocumento('${d.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
   </span>`;
 }
 
@@ -15135,7 +15288,7 @@ function renderDocumenti() {
       <td style="font-size:11px;color:var(--text-3)">${d.fileDocId ? 'File caricato' : escHtml(d.posizione||'—')}</td>
       <td>
         <div class="flex-gap" style="gap:4px;justify-content:flex-end">
-          <button class="btn btn-sm" title="Modifica" onclick="apriModalDocumento('${d.id}')">✏️</button>
+          <button class="btn btn-sm" title="Modifica" aria-label="Modifica" onclick="apriModalDocumento('${d.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
           <button class="btn btn-sm btn-danger" title="Elimina" onclick="eliminaDocumento('${d.id}')">✕</button>
         </div>
       </td>
@@ -15166,7 +15319,7 @@ function renderDocumenti() {
         ${d.posizione ? `<div style="font-size:11px;color:var(--text-3);margin-top:4px">📍 ${escHtml(d.posizione)}</div>` : ''}
         ${d.note ? `<div style="font-size:11px;color:var(--text-3);margin-top:4px">${escHtml(d.note)}</div>` : ''}
         <div class="entity-card-actions">
-          <button class="btn btn-sm" onclick="apriModalDocumento('${d.id}')">✏️ Modifica</button>
+          <button class="btn btn-sm" onclick="apriModalDocumento('${d.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg> Modifica</button>
           ${scadenzaFmt && !scaduta ? `<button class="btn btn-sm" onclick="scadenzaInCalendario('${d.id}')">📅 Calendario</button>` : ''}
           <button class="btn btn-sm btn-danger" onclick="eliminaDocumento('${d.id}')">✕ Elimina</button>
         </div>
@@ -15771,6 +15924,18 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   });
   document.addEventListener('tema-cambiato', sync);
   sync();
+})();
+</script>
+<script>
+// Il pulsante + si nasconde scorrendo in giù (non copre ciò che si legge) e torna scorrendo in su
+(function () {
+  var fab = document.getElementById('fab'), prima = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - prima) < 8) return;
+    fab.classList.toggle('nascosto', y > prima && y > 80);
+    prima = y;
+  }, { passive: true });
 })();
 </script>
 </body>
